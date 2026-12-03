@@ -644,6 +644,16 @@ document.addEventListener('DOMContentLoaded', () => {
   year      = {2026},
   url       = {https://github.com/OmarAbdelhamidAly/nt-smoco-kbqa}
 }`
+    },
+    'care-rag': {
+      title: 'CARE-RAG: Adaptive Retrieval & Conformal Evidence-Based Abstention for SLMs',
+      bibtex: `@article{abdelhamid2026carerag,
+  title   = {CARE-RAG: Cost-Aware Adaptive Retrieval and Conformal Evidence-Based Abstention for Small Language Models},
+  author  = {Abdelhamid, Omar},
+  journal = {Faculty of Computers and Artificial Intelligence, Benha University},
+  year    = {2026},
+  url     = {https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models}
+}`
     }
   };
 

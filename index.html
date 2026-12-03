@@ -12,9 +12,9 @@
 
   
 
-  <meta name="description" content="Engineering portfolio of Omar Abdelhamid Aly &mdash; AI Systems Engineer specializing in Agentic AI (LangGraph), Post-Training Alignment (Inv-GRPO, DPO), Hybrid RAG, and High-Throughput Serving (vLLM, Triton). 4x AWS Certified, M.Sc. Candidate at Benha University, ICPC Finalist.">
+  <meta name="description" content="Engineering portfolio of Omar Abdelhamid Aly &mdash; AI Systems Engineer specializing in Agentic AI (LangGraph), Post-Training Alignment (Inv-GRPO, DPO), Conformal Hybrid RAG, and High-Throughput Serving (vLLM, Triton). 6x Cloud & AI Certified (4x AWS, Azure AI-103, Databricks GenAI), M.Sc. Candidate at Benha University, ICPC Finalist.">
 
-  <meta name="keywords" content="Omar Abdelhamid, AI Engineer, LLM Systems Engineer, Agentic AI, LangGraph, Post-Training, GRPO, DPO, RAG, GraphRAG, vLLM, MLOps, AWS Solutions Architect, Orange Innovation Labs">
+  <meta name="keywords" content="Omar Abdelhamid, AI Engineer, LLM Systems Engineer, Agentic AI, LangGraph, Post-Training, GRPO, DPO, RAG, GraphRAG, Conformal Abstention, vLLM, MLOps, Databricks Generative AI, AWS Solutions Architect, Orange Innovation Labs">
 
   <meta name="author" content="Omar Abdelhamid Aly">
 
@@ -22,7 +22,7 @@
 
   <meta property="og:title" content="Omar Abdelhamid &mdash; AI Systems Engineer &amp; Researcher">
 
-  <meta property="og:description" content="Applied AI research in SLM reasoning &amp; production-grade distributed infrastructure. 4x AWS Certified, M.Sc. Candidate at Benha University.">
+  <meta property="og:description" content="Applied AI research in SLM reasoning &amp; production-grade distributed infrastructure. 6x Cloud &amp; AI Certified (4x AWS, Azure AI-103, Databricks), M.Sc. Candidate at Benha University.">
 
   <meta property="og:type" content="website">
 
@@ -223,9 +223,9 @@
             <div class="indicator-meta">Agents, Serving &amp; RAG</div>
           </div>
           <div class="indicator-item">
-            <div class="indicator-val"><span class="counter" data-target="4">4</span><span class="unit">&times;</span></div>
-            <div class="indicator-desc">AWS Certified + Azure</div>
-            <div class="indicator-meta">Solutions Architect &amp; ML</div>
+            <div class="indicator-val"><span class="counter" data-target="6">6</span><span class="unit">&times;</span></div>
+            <div class="indicator-desc">Cloud &amp; AI Certified</div>
+            <div class="indicator-meta">4&times; AWS &bull; Azure AI-103 &bull; Databricks</div>
           </div>
           <div class="indicator-item">
             <div class="indicator-val"><span class="counter" data-target="0">0</span><span class="unit">ms</span></div>
@@ -1202,6 +1202,81 @@
 
 
 
+          <!-- Project 3: CARE-RAG -->
+
+          <div class="research-entry research-entry-wide">
+
+            <div class="entry-meta">
+
+              <span class="meta-tag applied-rd">Research Paper &amp; Empirical Suite</span>
+
+              <span class="meta-journal">Selective RAG &amp; Conformal Abstention</span>
+
+              <span class="meta-date">1,400 Queries</span>
+
+            </div>
+
+            <h3 class="entry-title">
+
+              CARE-RAG: Cost-Aware Adaptive Retrieval &amp; Conformal Evidence-Based Abstention for Small Language Models
+
+            </h3>
+
+            <p class="entry-abstract">
+
+              Independent research study and accompanying LaTeX manuscript solving both indiscriminate over-retrieval and compulsive confabulation in frozen SLMs (<code>Qwen2.5-3B-Instruct</code> 4-bit). Combines complexity-aware routing (<code>C0/C1/C2</code>), monotonic multi-hop gain checks, 15ms DeBERTa-NLI conflict verification, and conformal risk calibration across 1,400 evaluation and calibration queries (PopQA, RGB Negative Rejection, and HotpotQA-GRAB) with 95% CIs and paired bootstrap testing.
+
+            </p>
+
+            <div class="benchmark-pills">
+
+              <div class="pill-stat">
+
+                <span class="stat-name">PopQA (N=300)</span>
+
+                <span class="stat-val">85.3% EM &bull; 90.7% Coverage</span>
+
+              </div>
+
+              <div class="pill-stat">
+
+                <span class="stat-name">RGB Misleading</span>
+
+                <span class="stat-val">67.5% Det. &bull; AURC 0.407</span>
+
+              </div>
+
+              <div class="pill-stat">
+
+                <span class="stat-name">HotpotQA-GRAB</span>
+
+                <span class="stat-val">2.7&times; EM &bull; +26.0% NLI CAR</span>
+
+              </div>
+
+            </div>
+
+            <div class="entry-actions">
+
+              <a href="https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models" target="_blank" rel="noopener" class="btn-action-primary">
+
+                <span>View Research Repository &amp; Paper</span>
+
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+
+              </a>
+
+              <button class="btn-cite-bibtex" data-cite="care-rag" title="Copy BibTeX Citation">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Cite BibTeX</span>
+              </button>
+
+            </div>
+
+          </div>
+
+
+
         </div>
 
 
@@ -1590,11 +1665,17 @@
 
               <span class="chip">Kubeflow (KFP v2)</span>
 
+              <span class="chip">Databricks Mosaic AI</span>
+
+              <span class="chip">Unity Catalog</span>
+
               <span class="chip">Docker Multi-Stage</span>
 
               <span class="chip">Kubernetes (EKS)</span>
 
               <span class="chip">AWS SageMaker</span>
+
+              <span class="chip">Azure AI Foundry</span>
 
               <span class="chip">Terraform (IaC)</span>
 
@@ -1675,6 +1756,28 @@
 
 
         <div class="credentials-matrix">
+
+
+
+          <div class="credential-row">
+
+            <div class="cred-left">
+
+              <span class="cred-tag databricks">Databricks</span>
+
+              <div>
+
+                <h4 class="cred-headline">Databricks Certified Generative AI Engineer Associate</h4>
+
+                <div class="cred-detail">Databricks Verified &bull; Credential ID: 202466541 &bull; Dec 2026 &ndash; Dec 2028</div>
+
+              </div>
+
+            </div>
+
+            <a href="https://credentials.databricks.com/77fd334c-ebd3-473c-946d-b2d8ec16a45b#acc.U3R0aXLf" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
+
+          </div>
 
 
 
@@ -2030,7 +2133,7 @@
 
         <div class="palette-item" data-action="nav" data-target="#credentials">
 
-          <span class="item-name">AWS &amp; Azure Verified Credentials</span>
+          <span class="item-name">AWS, Azure &amp; Databricks Credentials</span>
 
           <span class="item-shortcut">Jump</span>
 

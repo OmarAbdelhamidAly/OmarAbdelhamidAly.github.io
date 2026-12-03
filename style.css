@@ -1154,6 +1154,10 @@ body {
   gap: 1.5rem;
 }
 
+.research-entry-wide {
+  grid-column: 1 / -1;
+}
+
 .research-entry {
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
@@ -1597,9 +1601,113 @@ body {
 
 /* --- 10. Credentials Matrix --- */
 .credentials-matrix {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.credential-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-card);
+}
+
+.credential-row:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(18, 22, 34, 0.9);
+  transform: translateX(4px);
+}
+
+.cred-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cred-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.cred-tag.databricks {
+  background: rgba(255, 54, 33, 0.14);
+  color: #ff6b57;
+  border: 1px solid rgba(255, 54, 33, 0.35);
+}
+
+.cred-tag.aws {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.cred-tag.azure {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.cred-tag.icpc {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.cred-tag.deeplearning {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.cred-tag.ibm {
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.cred-tag.kodekloud {
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.cred-headline {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-highlight);
+  margin-bottom: 0.2rem;
+}
+
+.cred-detail {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.cred-badge-honor {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(244, 63, 94, 0.15);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
 }
 
 .cred-card {
