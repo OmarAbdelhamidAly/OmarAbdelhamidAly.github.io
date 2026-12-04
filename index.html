@@ -112,6 +112,8 @@
 
     </div>
 
+    <div class="scroll-progress" id="scrollProgress"></div>
+
   </header>
 
 
@@ -318,7 +320,7 @@
 
           <!-- Card 1: Schoolify AI (Flagship Agentic System) -->
 
-          <article class="system-card" data-category="agentic rag mlops">
+          <article class="system-card system-card-featured" data-category="agentic rag mlops">
 
             <div class="card-top">
 
@@ -950,6 +952,10 @@
               <span class="tab-num">03</span>
               <span class="tab-label">Inv-GRPO Semantic Invariance Check (SLM)</span>
             </button>
+            <button class="sim-tab" data-sim="carerag">
+              <span class="tab-num">04</span>
+              <span class="tab-label">CARE-RAG Conformal Gate (NLI)</span>
+            </button>
           </div>
 
           <!-- Simulation Console Body -->
@@ -1266,6 +1272,11 @@
 
               </a>
 
+              <button class="btn-inspect-arch" data-arch="care-rag" title="Inspect CARE-RAG routing &amp; conformal abstention pipeline">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Algorithm Flow</span>
+              </button>
+
               <button class="btn-cite-bibtex" data-cite="care-rag" title="Copy BibTeX Citation">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 <span>Cite BibTeX</span>
@@ -1317,7 +1328,7 @@
 
           <!-- 1. Orange Innovation -->
 
-          <div class="timeline-item">
+          <div class="timeline-item active">
 
             <div class="timeline-marker"></div>
 
@@ -1345,9 +1356,39 @@
 
 
 
-          <!-- 2. Independent Contractor (Schoolify & Researcher-Room) -->
+          <!-- 2. Benha University M.Sc. -->
 
-          <div class="timeline-item">
+          <div class="timeline-item active">
+
+            <div class="timeline-marker"></div>
+
+            <div class="timeline-date">Mar 2026 &mdash; Present</div>
+
+            <div class="timeline-body">
+
+              <div class="timeline-title-row">
+
+                <h3 class="timeline-role">M.Sc. Candidate in Artificial Intelligence</h3>
+
+                <span class="timeline-company">Faculty of Computers &amp; AI &bull; Benha University</span>
+
+              </div>
+
+              <p class="timeline-desc">
+
+                Researching graph neural architectures, conformal selective retrieval (<strong>CARE-RAG</strong>), and reasoning mechanisms in language models. Graduate research in dense retrieval &amp; GraphRAG implementations (<strong>NT-sMoCo</strong>).
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- 3. Independent Contractor (Schoolify & Researcher-Room) -->
+
+          <div class="timeline-item active">
 
             <div class="timeline-marker"></div>
 
@@ -1375,7 +1416,7 @@
 
 
 
-          <!-- 3. NTI -->
+          <!-- 4. NTI -->
 
           <div class="timeline-item">
 
@@ -1405,7 +1446,7 @@
 
 
 
-          <!-- 3. Orange Digital Center Level 3 -->
+          <!-- 5. Orange Digital Center Level 3 -->
 
           <div class="timeline-item">
 
@@ -1435,7 +1476,7 @@
 
 
 
-          <!-- 4. DEBI AWS Fellowship -->
+          <!-- 6. DEBI AWS Fellowship -->
 
           <div class="timeline-item">
 
@@ -1465,27 +1506,27 @@
 
 
 
-          <!-- 5. Benha University M.Sc. -->
+          <!-- 7. Arab Open University B.Sc. -->
 
           <div class="timeline-item">
 
             <div class="timeline-marker"></div>
 
-            <div class="timeline-date">Mar 2026 &mdash; Present</div>
+            <div class="timeline-date">2020 &mdash; 2024</div>
 
             <div class="timeline-body">
 
               <div class="timeline-title-row">
 
-                <h3 class="timeline-role">M.Sc. Candidate in Artificial Intelligence</h3>
+                <h3 class="timeline-role">B.Sc. in Computer Science &amp; Artificial Intelligence</h3>
 
-                <span class="timeline-company">Faculty of Computers &amp; AI &bull; Benha University</span>
+                <span class="timeline-company">Arab Open University &bull; ICPC ECPC Finalist (Rank 4th)</span>
 
               </div>
 
               <p class="timeline-desc">
 
-                Focusing on graph neural architectures, contrastive retrieval, and reasoning mechanisms in language models. Graduate coursework research in dense retrieval &amp; GraphRAG implementations.
+                Built core algorithmic foundations in C++ competitive programming, data structures, deep learning, and distributed systems engineering, qualifying as an <strong>ICPC / ECPC Finalist</strong> (Ranked 4th at AOU).
 
               </p>
 
@@ -1636,6 +1677,8 @@
             <div class="box-tags">
 
               <span class="chip">Qdrant</span>
+
+              <span class="chip">Databricks Vector Search</span>
 
               <span class="chip">Neo4j (GraphRAG)</span>
 

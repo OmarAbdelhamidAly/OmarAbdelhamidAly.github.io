@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 4. SPOTLIGHT CURSOR GLOW (LINEAR / RAYCAST EFFECT)
   // ==========================================
-  const spotlightCards = document.querySelectorAll('.system-card, .research-entry, .terminal-shell, .math-card, .benchmark-table-card');
+  const spotlightCards = document.querySelectorAll('.system-card, .research-entry, .terminal-shell, .stack-box, .math-card, .benchmark-table-card');
   spotlightCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -334,6 +334,17 @@ document.addEventListener('DOMContentLoaded', () => {
         { ts: '32.1ms', scope: 'LATENCY', text: 'Inference latency penalty: 0.00ms. Standard checkpoint inference weights deployed.', cls: 'success' }
       ],
       metrics: { time: '32.1 ms', cache: 'N/A', guard: 'INVARIANT', tps: '0ms penalty' }
+    },
+    carerag: {
+      prompt: '"Who directed the sequel to the 2024 film cited in planted conflicting evidence chunk #2?"',
+      steps: [
+        { ts: '1.4ms', scope: 'COMPLEXITY-ROUTER', text: 'Prefix entropy exceeded parametric threshold (H > tau_p). Routed query to C2 Multi-Hop Retrieval.', cls: 'info' },
+        { ts: '12.0ms', scope: 'HOP-1-RETRIEVE', text: 'Retrieved top-5 passages via Hybrid Dense+BM25. Extracted candidate entity chain; NLI entailment: 0.42.', cls: 'info' },
+        { ts: '19.8ms', scope: 'MONO-GAIN-GATE', text: 'Hop-2 escalation yielded Delta S_entail = -0.09 (Contradiction detected on planted decoy entity).', cls: 'highlight' },
+        { ts: '34.5ms', scope: 'DEBERTA-NLI', text: 'NLI conflict verifier flagged cross-passage contradiction score 0.89 > conformal threshold tau_hat.', cls: 'highlight' },
+        { ts: '36.1ms', scope: 'CONFORMAL-ABSTAIN', text: 'Anti-collapse lock engaged. Prevented false entity echo and emitted verified abstention symbol (⊥).', cls: 'success' }
+      ],
+      metrics: { time: '36.1 ms', cache: 'BYPASSED', guard: 'ABSTAIN (⊥)', tps: '0% echo risk' }
     }
   };
 
@@ -535,6 +546,26 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       tradeoffs: [
         { label: 'Inv-GRPO vs. Standard DPO/SFT', text: 'Standard SFT/DPO memorizes AST surface templates, collapsing when variable names are mutated; Inv-GRPO enforces true invariant algorithmic reasoning.' }
+      ]
+    },
+    'care-rag': {
+      domain: 'Selective RAG & Conformal Prediction',
+      title: 'CARE-RAG — Adaptive Retrieval & Conformal Abstention for SLMs',
+      repo: 'https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models',
+      steps: [
+        { num: '01', title: 'Prefix-Entropy Complexity Router (C0 / C1 / C2)', desc: 'Routes parametric queries directly to Qwen2.5-3B-Instruct (4-bit), skipping unnecessary retrieval to preserve latency and token budgets.' },
+        { num: '02', title: 'Monotonic Evidence Gain Gate', desc: 'Monitors multi-hop retrieval entailment Delta S_entail across hops, preventing iterative noise accumulation (iterative abstention collapse).' },
+        { num: '03', title: '15ms DeBERTa-NLI Conflict & Support Matrix', desc: 'Evaluates Parametric vs. Contextual belief cells to catch misleading decoy entities before generation.' },
+        { num: '04', title: 'Conformal Risk Calibration Gate (⊥)', desc: 'Applies finite-sample calibrated thresholds (tau_hat) to output either citation-backed answers or calibrated abstention (⊥).' }
+      ],
+      metrics: [
+        { val: '85.3%', desc: 'PopQA Exact Match (90.7% Cov.)' },
+        { val: '2.7x EM', desc: 'HotpotQA-GRAB vs. SABER-Lite' },
+        { val: '+26.0%', desc: 'CAR Gain from NLI Verifier' }
+      ],
+      tradeoffs: [
+        { label: '15ms NLI Verifier vs. Multi-Trace Sampling', text: 'Replaces expensive beam-search self-reflection and multi-trace sampling with deterministic NLI conflict checks suited for frozen 4-bit edge SLMs.' },
+        { label: 'Conformal Gate vs. Fixed Thresholding', text: 'Provides distribution-free selective risk bounds rather than brittle hardcoded confidence cutoffs.' }
       ]
     }
   };
@@ -843,14 +874,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // 11. FLOATING STATUS PILL SCROLL VISIBILITY
+  // 11. FLOATING STATUS PILL & SCROLLSPY ENGINE
   // ==========================================
   const floatingStatusPill = document.getElementById('floatingStatusPill');
   const contactSection = document.getElementById('contact');
-  if (floatingStatusPill && contactSection) {
-    window.addEventListener('scroll', () => {
+  const scrollProgress = document.getElementById('scrollProgress');
+  const navLinks = Array.from(document.querySelectorAll('.nav-item[href^="#"]'));
+  const observedSections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  function updateScrollState() {
+    if (scrollProgress) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }
+
+    if (floatingStatusPill && contactSection) {
       const contactRect = contactSection.getBoundingClientRect();
-      // Hide pill when contact section is in viewport
       if (contactRect.top <= window.innerHeight - 100) {
         floatingStatusPill.style.opacity = '0';
         floatingStatusPill.style.pointerEvents = 'none';
@@ -858,7 +900,23 @@ document.addEventListener('DOMContentLoaded', () => {
         floatingStatusPill.style.opacity = '1';
         floatingStatusPill.style.pointerEvents = 'auto';
       }
-    }, { passive: true });
+    }
+
+    if (observedSections.length) {
+      const offset = 140;
+      let currentId = observedSections[0].id;
+      observedSections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - offset) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
   }
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
 
 });
