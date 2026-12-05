@@ -1,2333 +1,914 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omar Abdelhamid — AI Systems Engineer &amp; Applied Researcher</title>
 
-  <title>Omar Abdelhamid &mdash; AI Systems Engineer &amp; Researcher</title>
-
-  
-
-  <meta name="description" content="Engineering portfolio of Omar Abdelhamid Aly &mdash; AI Systems Engineer specializing in Agentic AI (LangGraph), Post-Training Alignment (Inv-GRPO, DPO), Conformal Hybrid RAG, and High-Throughput Serving (vLLM, Triton). 6x Cloud & AI Certified (4x AWS, Azure AI-103, Databricks GenAI), M.Sc. Candidate at Benha University, ICPC Finalist.">
-
+  <meta name="description" content="Engineering portfolio of Omar Abdelhamid Aly — AI Systems Engineer specializing in Agentic AI (LangGraph), Post-Training Alignment (Inv-GRPO, DPO), Conformal Hybrid RAG, and High-Throughput Serving (vLLM, Triton). 6x Cloud &amp; AI Certified (4x AWS, Azure AI-103, Databricks GenAI), M.Sc. Candidate at Benha University, ICPC Finalist.">
   <meta name="keywords" content="Omar Abdelhamid, AI Engineer, LLM Systems Engineer, Agentic AI, LangGraph, Post-Training, GRPO, DPO, RAG, GraphRAG, Conformal Abstention, vLLM, MLOps, Databricks Generative AI, AWS Solutions Architect, Orange Innovation Labs">
-
   <meta name="author" content="Omar Abdelhamid Aly">
 
-  
-
-  <meta property="og:title" content="Omar Abdelhamid &mdash; AI Systems Engineer &amp; Researcher">
-
+  <meta property="og:title" content="Omar Abdelhamid — AI Systems Engineer &amp; Researcher">
   <meta property="og:description" content="Applied AI research in SLM reasoning &amp; production-grade distributed infrastructure. 6x Cloud &amp; AI Certified (4x AWS, Azure AI-103, Databricks), M.Sc. Candidate at Benha University.">
-
   <meta property="og:type" content="website">
-
   <meta property="og:url" content="https://omarabdelhamidaly.github.io/">
 
-  
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
 
-
-
-  <!-- Ambient Subtle Grid & Canvas -->
-
-  <div class="bg-grid-overlay"></div>
-
-  <canvas id="neuralCanvas"></canvas>
-
-
-
-  <!-- Navigation -->
-
   <header class="site-header" id="navbar">
-
     <div class="nav-inner">
-
       <a href="#hero" class="brand">
-
         <span class="brand-monogram">OA</span>
-
-        <span class="brand-sub">Systems &amp; Research</span>
-
+        <span class="brand-sub">Omar Abdelhamid</span>
       </a>
 
-
-
-      <nav class="nav-menu">
-
+      <nav class="nav-menu" aria-label="Primary navigation">
         <a href="#systems" class="nav-item">Systems</a>
-
-        <a href="#playground" class="nav-item">Lab</a>
-
+        <a href="#playground" class="nav-item">Architecture</a>
         <a href="#research" class="nav-item">Research</a>
-
         <a href="#experience" class="nav-item">Experience</a>
-
-        <a href="#stack" class="nav-item">Tech Stack</a>
-
+        <a href="#stack" class="nav-item">Stack</a>
         <a href="#credentials" class="nav-item">Credentials</a>
-
         <a href="#contact" class="nav-item">Contact</a>
-
       </nav>
 
-
-
       <div class="nav-controls">
-
-        <button class="cmd-trigger-btn" id="cmdPaletteBtn" title="Open Command Palette (Ctrl+K)">
-
-          <kbd>Ctrl</kbd> <kbd>K</kbd>
-
+        <button class="cmd-trigger-btn" id="cmdPaletteBtn" type="button" title="Command Palette (Ctrl+K)">
+          <kbd>Ctrl</kbd>+<kbd>K</kbd>
         </button>
-
-        <a href="assets/Omar_Abdelhamid_Resume.pdf" download="Omar_Abdelhamid_AI_Resume.pdf" class="btn-resume-download" title="Download Official Resume PDF">
-
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-
-          <span>Resume PDF</span>
-
+        <a href="assets/Omar_Abdelhamid_Resume.pdf" download="Omar_Abdelhamid_AI_Resume.pdf" class="btn-resume-download">
+          Resume PDF &darr;
         </a>
-
-        <a href="mailto:omarabdelhamid347@gmail.com" class="btn-direct-contact">Contact</a>
-
       </div>
-
     </div>
-
-    <div class="scroll-progress" id="scrollProgress"></div>
-
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
-
-
 
   <main>
 
-
-
     <!-- ==================== HERO ==================== -->
-
     <section class="hero-section" id="hero">
-
-      <div class="container hero-content">
-
-        
-
+      <div class="container">
         <div class="hero-layout">
-
-          <!-- Left: Hero Headline & Bio -->
-
           <div class="hero-left">
-
-            <div class="availability-badge">
-
-              <span class="status-dot"></span>
-
-              <span class="status-label">Open to Select AI Engineering &amp; Research Roles &bull; Cairo, GCC &amp; Global Remote</span>
-
+            <div class="hero-kicker">
+              <span>Cairo · Remote / GCC</span> &mdash; Orange Innovation Egypt &bull; M.Sc. Candidate, Benha University
             </div>
-
-
 
             <h1 class="hero-headline">
-
               AI Systems Engineer &amp; Applied Researcher.
-
             </h1>
 
-
-
             <p class="hero-bio">
-
-              Based at <strong>Orange Innovation Labs</strong> and pursuing an M.Sc. in Artificial Intelligence at Benha University. I architect production-grade agentic workflows (LangGraph), hybrid knowledge retrieval systems (GraphRAG), and high-throughput model serving infrastructure (vLLM, Triton).
-
+              I architect deterministic multi-agent workflows (<strong>LangGraph</strong>), hybrid and conformal knowledge retrieval (<strong>CARE-RAG</strong>, <strong>Neo4j GraphRAG</strong>), and high-throughput LLM serving infrastructure (<strong>vLLM</strong>, <strong>NVIDIA Triton</strong>, <strong>AWS EKS</strong>), while leading applied Code SLM reasoning research (<strong>Inv-GRPO</strong>) under &le;8GB edge VRAM constraints.
             </p>
-
-
 
             <div class="hero-actions">
-
-              <a href="assets/Omar_Abdelhamid_Resume.pdf" download="Omar_Abdelhamid_AI_Resume.pdf" class="btn-primary-action btn-resume-hero">
-
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-
-                <span>Download Resume (PDF)</span>
-
+              <a href="assets/Omar_Abdelhamid_Resume.pdf" download="Omar_Abdelhamid_AI_Resume.pdf" class="btn-primary-action">
+                Download Resume (PDF)
               </a>
-
               <a href="#systems" class="btn-secondary-action">
-
-                <span>Explore Architectures &darr;</span>
-
+                Selected Systems &darr;
               </a>
-
-              <button class="btn-clipboard-action" id="copyEmailQuickBtn" data-email="omarabdelhamid347@gmail.com" title="Copy email address">
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-
+              <button type="button" class="btn-clipboard-action" id="copyEmailQuickBtn" data-email="omarabdelhamid347@gmail.com">
                 <span>Copy Email</span>
-
               </button>
-
             </div>
-
           </div>
-
-
-
-          <!-- Right: Professional Portrait Card -->
 
           <div class="hero-right">
-
-            <div class="portrait-card">
-              <div class="portrait-img-wrapper">
-                <img src="assets/omar-abdelhamid.jpg" alt="Omar Abdelhamid - AI Systems Engineer" class="portrait-img" loading="eager">
-              </div>
-              <div class="portrait-meta">
-                <div class="portrait-badge-inline">
-                  <span class="pulse-beacon green"></span>
-                  <span>Orange Innovation Egypt</span>
-                </div>
-                <div class="portrait-name">Omar Abdelhamid Aly</div>
-                <div class="portrait-title">AI Systems Engineer &amp; Researcher</div>
-                <div class="portrait-affil">M.Sc. Candidate &bull; Benha University</div>
-              </div>
+            <div class="portrait-frame">
+              <img src="assets/omar-abdelhamid.jpg" alt="Omar Abdelhamid Aly" class="portrait-img" fetchpriority="high" decoding="async">
             </div>
-
+            <div class="portrait-caption">
+              <strong>Omar Abdelhamid Aly</strong>
+              AI Systems &amp; LLM Engineer
+            </div>
           </div>
-
         </div>
 
-
-
-                <!-- Verified Key Indicators & Engineering Telemetry -->
-        <div class="indicators-row">
-          <div class="indicator-item">
-            <div class="indicator-val"><span class="counter" data-target="20">20</span><span class="unit">+</span></div>
-            <div class="indicator-desc">Production AI Systems</div>
-            <div class="indicator-meta">Agents, Serving &amp; RAG</div>
+        <div class="summary-strip">
+          <div class="summary-cell">
+            <div class="summary-val">20+ Systems</div>
+            <div class="summary-desc">LangGraph, GraphRAG, vLLM &amp; EKS</div>
           </div>
-          <div class="indicator-item">
-            <div class="indicator-val"><span class="counter" data-target="6">6</span><span class="unit">&times;</span></div>
-            <div class="indicator-desc">Cloud &amp; AI Certified</div>
-            <div class="indicator-meta">4&times; AWS &bull; Azure AI-103 &bull; Databricks</div>
+          <div class="summary-cell">
+            <div class="summary-val">6&times; Certified</div>
+            <div class="summary-desc">4&times; AWS &bull; Azure AI-103 &bull; Databricks</div>
           </div>
-          <div class="indicator-item">
-            <div class="indicator-val"><span class="counter" data-target="0">0</span><span class="unit">ms</span></div>
-            <div class="indicator-desc">Inv-GRPO Latency Penalty</div>
-            <div class="indicator-meta">Mathematical Invariance</div>
+          <div class="summary-cell">
+            <div class="summary-val">&lt;40ms p95</div>
+            <div class="summary-desc">Triton + vLLM Continuous Batching</div>
           </div>
-          <div class="indicator-item">
-            <div class="indicator-val">&lt;<span class="counter" data-target="40">40</span><span class="unit">ms</span></div>
-            <div class="indicator-desc">p95 Serving Latency</div>
-            <div class="indicator-meta">vLLM &amp; Triton Continuous Batching</div>
-          </div>
-          <div class="indicator-item">
-            <div class="indicator-val">Top <span class="counter" data-target="4">4</span></div>
-            <div class="indicator-desc">ICPC / ECPC Finalist</div>
-            <div class="indicator-meta">Algorithmic Problem Solving</div>
+          <div class="summary-cell">
+            <div class="summary-val">Rank 4th ICPC</div>
+            <div class="summary-desc">ECPC Finalist &bull; M.Sc. Research</div>
           </div>
         </div>
       </div>
     </section>
 
-
-
-    <!-- ==================== 01. SYSTEMS ARCHITECTURE ==================== -->
-
+    <!-- ==================== PRODUCTION SYSTEMS ==================== -->
     <section class="content-section" id="systems">
-
       <div class="container">
-
-        
-
-        <div class="section-title-wrap">
-
-          <div class="section-label">01. Systems Architecture</div>
-
-          <h2 class="section-heading">Production Systems &amp; Distributed Platforms</h2>
-
-          <p class="section-subheading">
-
-            Curated engineering repositories spanning autonomous agent workflows, high-throughput model serving, and enterprise RAG backends.
-
-          </p>
-
+        <div class="section-header-row">
+          <h2 class="section-heading">Production Systems &amp; Repositories</h2>
+          <div class="section-meta" id="systemCountBadge">
+            <span id="visibleCount">11</span> of 11 systems
+          </div>
         </div>
 
+        <div class="system-controls-row">
+          <div class="filter-track" id="filterTrack" role="tablist" aria-label="Filter systems by domain">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="agentic">Agentic AI</button>
+            <button type="button" class="filter-btn" data-filter="serving">Serving &amp; Alignment</button>
+            <button type="button" class="filter-btn" data-filter="rag">Hybrid RAG</button>
+            <button type="button" class="filter-btn" data-filter="vision">Computer Vision</button>
+            <button type="button" class="filter-btn" data-filter="mlops">MLOps &amp; Cloud</button>
+          </div>
 
-
-                <!-- Live Instant Search Bar & Counter -->
-        <div class="system-search-bar">
           <div class="search-input-wrap">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="text" id="systemSearchInput" placeholder="Instant filter: type LangGraph, vLLM, Qdrant, EKS, LoRA, YOLO..." autocomplete="off">
-            <button class="clear-search-btn" id="clearSystemSearch" title="Clear filter">&times;</button>
-          </div>
-          <div class="system-count-badge" id="systemCountBadge">
-            <span class="count-num" id="visibleCount">11</span> of <span class="total-num">11</span> Systems
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="systemSearchInput" placeholder="Filter by tech (LangGraph, vLLM, EKS...)" autocomplete="off" aria-label="Filter systems by technology or title">
+            <button type="button" class="clear-search-btn" id="clearSystemSearch" aria-label="Clear filter">&times;</button>
           </div>
         </div>
 
-        <!-- Filter Pill Bar with Sliding Track -->
+        <div class="systems-feed" id="cardsGrid">
 
-        <div class="filter-wrapper">
+          <article class="system-row system-card" data-category="agentic rag mlops">
+            <div class="system-row-left">
+              <span class="system-domain">Enterprise Multi-Agent &bull; Production</span>
+              <h3 class="system-title">Schoolify AI &mdash; Autonomous Multi-Agent &amp; RAG Ecosystem</h3>
+              <span class="system-metric">FastAPI AI Gateway &bull; 5 Isolated DBs</span>
+            </div>
+            <div class="system-row-right">
+              <ul class="system-points">
+                <li><strong>Master Router:</strong> Pedagogical LangGraph state machine dispatching specialized STEM/LaTeX, AST Code Parser, and tutoring nodes with self-healing loops.</li>
+                <li><strong>Grounded Verification:</strong> Hybrid Qdrant vector retrieval, Redis semantic caching, and real-time NeMo Guardrails eliminating ungrounded generation.</li>
+                <li><strong>Share-Nothing Cluster:</strong> 5 domain-isolated PostgreSQL services behind a unified AI Gateway with OpenTelemetry, Prometheus, and Grafana correlation.</li>
+              </ul>
+              <div class="system-footer-line">
+                <span class="inline-stack">LangGraph &middot; FastAPI &middot; Qdrant &middot; NeMo Guardrails &middot; Docker &middot; OpenTelemetry</span>
+                <div class="system-actions">
+                  <button type="button" class="action-text-btn btn-inspect-arch" data-arch="schoolify">Architecture &rarr;</button>
+                  <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener" class="action-text-link">GitHub &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-          <div class="filter-track" id="filterTrack">
+          <article class="system-row system-card" data-category="agentic rag mlops">
+            <div class="system-row-left">
+              <span class="system-domain">Federated Agentic Platform</span>
+              <h3 class="system-title">OpenQ &mdash; Federated Agentic Intelligence Platform</h3>
+              <span class="system-metric">AWS EKS &bull; 8 Celery Workers</span>
+            </div>
+            <div class="system-row-right">
+              <ul class="system-points">
+                <li><strong>Self-Correcting State Machine:</strong> Unifies 8 heterogeneous data modalities behind a LangGraph workflow with 3-retry SQL auto-healing and AsyncRedisSaver HITL checkpoints.</li>
+                <li><strong>Hybrid GraphRAG Backend:</strong> Combines Neo4j FastRP graph traversal with Qdrant dense semantic search across fault-isolated Celery workers on AWS EKS + Aurora Serverless v2.</li>
+              </ul>
+              <div class="system-footer-line">
+                <span class="inline-stack">LangGraph &middot; Neo4j GraphRAG &middot; Qdrant &middot; FastAPI &middot; AWS EKS &middot; Celery</span>
+                <div class="system-actions">
+                  <button type="button" class="action-text-btn btn-inspect-arch" data-arch="openq">Architecture &rarr;</button>
+                  <a href="https://github.com/OmarAbdelhamidAly/OpenQ-Federated-Agentic-Intelligence-Platform" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <div class="sliding-highlight" id="filterHighlight"></div>
+          <article class="system-row system-card" data-category="serving mlops">
+            <div class="system-row-left">
+              <span class="system-domain">Post-Training &amp; High-Throughput Serving</span>
+              <h3 class="system-title">Arabic Mental Health LLM &mdash; Distributed Alignment &amp; Serving</h3>
+              <span class="system-metric">Triton + vLLM &bull; &lt;40ms p95</span>
+            </div>
+            <div class="system-row-right">
+              <ul class="system-points">
+                <li><strong>Automated KFP v2 Pipeline:</strong> Kubeflow DAG with headless Papermill execution and MLflow lineage benchmarking 6 alignment methods (DPO, IPO, KTO, ORPO, SimPO, RLOO) on Qwen2.5-3B NF4.</li>
+                <li><strong>Dual-Protocol Serving:</strong> Serves the winning BFloat16 SimPO model via FastAPI + gRPC proxy to NVIDIA Triton and vLLM (PagedAttention, Continuous Batching) on KServe.</li>
+              </ul>
+              <div class="system-footer-line">
+                <span class="inline-stack">vLLM &middot; NVIDIA Triton &middot; Kubeflow &middot; SimPO/DPO &middot; MLflow &middot; Kubernetes</span>
+                <div class="system-actions">
+                  <button type="button" class="action-text-btn btn-inspect-arch" data-arch="arabic-llm">Architecture &rarr;</button>
+                  <a href="https://github.com/OmarAbdelhamidAly/arabic-peft-align-rag-tts" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <button class="filter-btn active" data-filter="all">All Systems</button>
+          <article class="system-row system-card" data-category="mlops rag">
+            <div class="system-row-left">
+              <span class="system-domain">Cloud Infrastructure &amp; Real-Time</span>
+              <h3 class="system-title">Researcher Room &mdash; Cloud-Native Collaborative Platform</h3>
+              <span class="system-metric">Amazon EKS &bull; &lt;50ms WebSockets</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Collaborative research platform provisioned on Amazon EKS via Terraform IaC and Jenkins CI/CD. Decouples large-scale PDF ingestion via Celery + Redis into pgvector semantic indexing with real-time WebSocket cursor sync and 3D knowledge graphs (Three.js).
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">Amazon EKS &middot; Terraform &middot; FastAPI &middot; Celery + Redis &middot; pgvector &middot; Three.js</span>
+                <div class="system-actions">
+                  <button type="button" class="action-text-btn btn-inspect-arch" data-arch="researcher-room">Architecture &rarr;</button>
+                  <a href="https://github.com/OmarAbdelhamidAly/Researcher-Room" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <button class="filter-btn" data-filter="agentic">Agentic AI &amp; LangGraph</button>
+          <article class="system-row system-card" data-category="rag agentic">
+            <div class="system-row-left">
+              <span class="system-domain">Hybrid RAG &amp; Verification</span>
+              <h3 class="system-title">Multilingual RAG with Multi-Agent Reflection</h3>
+              <span class="system-metric">5-Agent Topology &bull; FAISS HNSW</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Five-agent LangGraph topology (Query Rewriter, ReAct Brain, Reflection Node) powered by LLaMA-3.3-70B for iterative hallucination elimination, backed by a 5-stage FAISS HNSW + BM25 hybrid pipeline, cross-encoder reranking, and Redis semantic caching.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">LangGraph &middot; FAISS HNSW &middot; Cross-Encoder &middot; BM25 &middot; Redis Cache</span>
+                <div class="system-actions">
+                  <button type="button" class="action-text-btn btn-inspect-arch" data-arch="multilingual-rag">Architecture &rarr;</button>
+                  <a href="https://github.com/OmarAbdelhamidAly/multilingual-rag-system" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <button class="filter-btn" data-filter="serving">Serving &amp; Post-Training</button>
+          <article class="system-row system-card" data-category="agentic">
+            <div class="system-row-left">
+              <span class="system-domain">Autonomous BI</span>
+              <h3 class="system-title">Insightify &mdash; Agentic Business Intelligence Platform</h3>
+              <span class="system-metric">ReAct SQL Planning</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Autonomous business intelligence system decomposing natural language analytical questions into multi-step SQL execution plans across PostgreSQL with self-correction and automated chart synthesis.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">LangChain &middot; FastAPI &middot; SQLAlchemy &middot; PostgreSQL &middot; ReAct</span>
+                <div class="system-actions">
+                  <a href="https://github.com/OmarAbdelhamidAly/insightify-agentic-bi-platform" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <button class="filter-btn" data-filter="rag">Enterprise RAG</button>
+          <article class="system-row system-card" data-category="serving rag">
+            <div class="system-row-left">
+              <span class="system-domain">Semantic Search</span>
+              <h3 class="system-title">LoRA-Finetuned E-Commerce Semantic Search</h3>
+              <span class="system-metric">1M+ SKUs &bull; Sub-second Retrieval</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Fine-tuned dual-encoder embeddings via LoRA (~90% parameter reduction) indexed in FAISS for sub-second dense product retrieval across 1M+ SKUs, orchestrated through a stateful LangGraph + FLAN-T5 session workflow.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">LoRA / PEFT &middot; LangGraph &middot; FAISS &middot; FLAN-T5 &middot; PyTorch</span>
+                <div class="system-actions">
+                  <a href="https://github.com/OmarAbdelhamidAly/lora-finetuned-langgraph-ecommerce-search" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <button class="filter-btn" data-filter="vision">Computer Vision</button>
+          <article class="system-row system-card" data-category="vision">
+            <div class="system-row-left">
+              <span class="system-domain">Edge Computer Vision</span>
+              <h3 class="system-title">Sports Analytics &mdash; YOLOv8 + ByteTrack</h3>
+              <span class="system-metric">30 FPS Inference &bull; Homography</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Perspective-corrected player and ball tracking pipeline with real-time velocity estimation, homography pitch mapping, and spatiotemporal heatmaps sustaining 30 FPS on live football footage.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">YOLOv8 &middot; ByteTrack &middot; OpenCV &middot; Homography</span>
+                <div class="system-actions">
+                  <a href="https://github.com/OmarAbdelhamidAly/yolo-bytetrack-perspective-sports-analytics" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            <button class="filter-btn" data-filter="mlops">MLOps &amp; Cloud</button>
+          <article class="system-row system-card" data-category="mlops">
+            <div class="system-row-left">
+              <span class="system-domain">MLOps &amp; Delivery</span>
+              <h3 class="system-title">Dockerized MLOps Pipeline &mdash; Malware Inference</h3>
+              <span class="system-metric">Automated CI/CD &bull; Multi-Stage</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Containerized ML inference service built with multi-stage Docker images, automated GitHub Actions CI/CD pipelines, model versioning registries, and Prometheus latency monitoring for zero-downtime updates.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">Docker &middot; GitHub Actions &middot; FastAPI &middot; Prometheus</span>
+                <div class="system-actions">
+                  <a href="https://github.com/OmarAbdelhamidAly/dockerized-mlops-malware-inference" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-          </div>
+          <article class="system-row system-card" data-category="mlops">
+            <div class="system-row-left">
+              <span class="system-domain">Cloud IaC</span>
+              <h3 class="system-title">AWS Solutions Architect &mdash; Infrastructure as Code</h3>
+              <span class="system-metric">Terraform / HCL Modules</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Reusable Terraform/HCL infrastructure modules provisioning multi-AZ VPCs, Amazon EKS clusters, SageMaker distributed endpoints, Aurora Serverless v2, least-privilege IAM policies, and CloudWatch alarms.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">Terraform &middot; AWS EKS &middot; SageMaker &middot; IAM Security</span>
+                <div class="system-actions">
+                  <a href="https://github.com/OmarAbdelhamidAly/AWS-SAA" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="system-row system-card" data-category="vision">
+            <div class="system-row-left">
+              <span class="system-domain">Edge Vision</span>
+              <h3 class="system-title">Traffic Analysis Pipeline &mdash; YOLOv8 + DeepSORT</h3>
+              <span class="system-metric">Identity-Preserving MOT</span>
+            </div>
+            <div class="system-row-right">
+              <p class="system-summary">
+                Multi-lane vehicle detection, identity-preserving tracking, and optical speed estimation across camera streams with automated incident logging.
+              </p>
+              <div class="system-footer-line">
+                <span class="inline-stack">YOLOv8 &middot; DeepSORT &middot; OpenCV &middot; Python</span>
+                <div class="system-actions">
+                  <a href="https://github.com/OmarAbdelhamidAly/yolov8-deepsort-traffic-analysis-pipeline" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
         </div>
-
-
-
-        <!-- Projects Grid -->
-
-        <div class="cards-grid" id="cardsGrid">
-
-
-
-          <!-- Card 1: Schoolify AI (Flagship Agentic System) -->
-
-          <article class="system-card system-card-featured" data-category="agentic rag mlops">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Enterprise Multi-Agent</span>
-
-              <span class="metric-flag">FastAPI &bull; Qdrant</span>
-
-            </div>
-
-            <h3 class="card-heading">Schoolify AI &mdash; Autonomous Multi-Agent &amp; RAG Ecosystem</h3>
-
-            <div class="card-points">
-
-              <div class="card-point"><strong>Multi-Agent Master Router:</strong> Pedagogical LangGraph state machine with specialized domain nodes (STEM/LaTeX, AST Code parser, Socratic pedagogy) and self-healing reasoning loops.</div>
-
-              <div class="card-point"><strong>Zero-Hallucination Guardrails:</strong> Hybrid RAG leveraging Qdrant dense vector search, Redis semantic caching, and NeMo verification guardrails ensuring verified grounding.</div>
-
-              <div class="card-point"><strong>Share-Nothing Microservices:</strong> 5 domain-isolated PostgreSQL databases behind a unified AI Gateway with OpenTelemetry distributed correlation tracing.</div>
-
-            </div>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">LangGraph</span>
-
-              <span class="spec-tag">FastAPI</span>
-
-              <span class="spec-tag">Qdrant</span>
-
-              <span class="spec-tag">NeMo Guardrails</span>
-
-              <span class="spec-tag">Docker</span>
-
-              <span class="spec-tag">OpenTelemetry</span>
-
-            </div>
-
-            <div class="card-bottom">
-              <button class="btn-inspect-arch" data-arch="schoolify" title="View interactive architecture topology & latency breakdown">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Architecture Flow</span>
-              </button>
-
-              <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Architecture &rarr;</span>
-
-              </a>
-
-              <span class="card-status">Production Active</span>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 2: Researcher Room (Cloud-Native Intelligence) -->
-
-          <article class="system-card" data-category="mlops rag">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Cloud &amp; Real-Time</span>
-
-              <span class="metric-flag">AWS EKS &bull; Terraform</span>
-
-            </div>
-
-            <h3 class="card-heading">Researcher Room &mdash; Cloud-Native Collaborative Platform</h3>
-
-            <div class="card-points">
-
-              <div class="card-point"><strong>Distributed Task Queue:</strong> Decoupled Celery and Redis workers handling asynchronous large-scale PDF ingestion, metadata extraction, and vectorization at scale.</div>
-
-              <div class="card-point"><strong>Real-Time Synchronization:</strong> High-throughput WebSockets ConnectionManager delivering live multi-user collaboration and cursor sync under 50ms latency.</div>
-
-              <div class="card-point"><strong>Automated Infrastructure (IaC):</strong> Amazon EKS cluster provisioned via Terraform with Jenkins CI/CD pipelines, integrated with pgvector and 3D knowledge graphs.</div>
-
-            </div>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">Amazon EKS</span>
-
-              <span class="spec-tag">Terraform</span>
-
-              <span class="spec-tag">FastAPI</span>
-
-              <span class="spec-tag">Celery + Redis</span>
-
-              <span class="spec-tag">pgvector</span>
-
-              <span class="spec-tag">Three.js</span>
-
-            </div>
-
-            <div class="card-bottom">
-              <button class="btn-inspect-arch" data-arch="researcher-room" title="View distributed ingestion & EKS architecture">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Architecture Flow</span>
-              </button>
-
-              <a href="https://github.com/OmarAbdelhamidAly/Researcher-Room" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository &rarr;</span>
-
-              </a>
-
-              <span class="card-status">Open Source</span>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 1: OpenQ -->
-
-          <article class="system-card" data-category="agentic rag mlops">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Enterprise Multi-Agent</span>
-
-              <span class="metric-flag">AWS EKS &bull; Celery</span>
-
-            </div>
-
-            <h3 class="card-heading">OpenQ &mdash; Federated Agentic Intelligence Platform</h3>
-
-            <div class="card-points">
-
-              <div class="card-point"><strong>Multi-Agent State Machine:</strong> LangGraph orchestration with self-healing SQL auto-correction loop and human-in-the-loop checkpoints.</div>
-
-              <div class="card-point"><strong>Hybrid GraphRAG Backend:</strong> Neo4j structural traversal + Qdrant dense vector search partitioned across 8 Celery workers.</div>
-
-              <div class="card-point"><strong>Enterprise Cloud Infrastructure:</strong> AWS EKS cluster with Aurora Serverless v2 and Prometheus observability.</div>
-
-            </div>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">LangGraph</span>
-
-              <span class="spec-tag">FastAPI</span>
-
-              <span class="spec-tag">Neo4j GraphRAG</span>
-
-              <span class="spec-tag">Qdrant</span>
-
-              <span class="spec-tag">AWS EKS</span>
-
-            </div>
-
-            <div class="card-bottom">
-              <button class="btn-inspect-arch" data-arch="openq" title="View LangGraph state machine & Neo4j GraphRAG flow">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Architecture Flow</span>
-              </button>
-
-              <a href="https://github.com/OmarAbdelhamidAly/OpenQ-Federated-Agentic-Intelligence-Platform" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 2: Arabic LLM Serving -->
-
-          <article class="system-card" data-category="serving mlops">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Post-Training &amp; Serving</span>
-
-              <span class="metric-flag">Triton + vLLM &bull; K8s</span>
-
-            </div>
-
-            <h3 class="card-heading">Arabic Mental Health LLM &mdash; Distributed Alignment &amp; Serving</h3>
-
-            <div class="card-points">
-
-              <div class="card-point"><strong>Distributed Alignment:</strong> Kubeflow (KFP v2) DAG benchmarked 6 alignment algorithms (DPO, IPO, SimPO, RLOO) on Qwen2.5-3B via Unsloth NF4.</div>
-
-              <div class="card-point"><strong>High-Throughput Serving:</strong> NVIDIA Triton Inference Server + vLLM with PagedAttention and Continuous Batching.</div>
-
-              <div class="card-point"><strong>Dual-Protocol Proxy:</strong> High-concurrency FastAPI and gRPC proxy layer ensuring sub-40ms p95 API response times.</div>
-
-            </div>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">vLLM</span>
-
-              <span class="spec-tag">NVIDIA Triton</span>
-
-              <span class="spec-tag">SimPO / DPO</span>
-
-              <span class="spec-tag">Kubeflow</span>
-
-              <span class="spec-tag">Kubernetes</span>
-
-            </div>
-
-            <div class="card-bottom">
-              <button class="btn-inspect-arch" data-arch="arabic-llm" title="View Kubeflow alignment DAG & vLLM serving pipeline">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Architecture Flow</span>
-              </button>
-
-              <a href="https://github.com/OmarAbdelhamidAly/arabic-peft-align-rag-tts" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 3: Multilingual RAG -->
-
-          <article class="system-card" data-category="rag agentic">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Hybrid RAG &amp; Reflection</span>
-
-              <span class="metric-flag">Zero-Hallucination Loop</span>
-
-            </div>
-
-            <h3 class="card-heading">Multilingual RAG Architecture with Multi-Agent Reflection</h3>
-
-            <div class="card-points">
-
-              <div class="card-point"><strong>5-Agent Topology:</strong> LangGraph state machine (Query Rewriter, ReAct Brain, Reflection Node) with iterative hallucination checks.</div>
-
-              <div class="card-point"><strong>5-Stage Dense Retrieval:</strong> FAISS HNSW index combining BM25 hybrid search, cross-encoder reranking, and Redis semantic caching.</div>
-
-              <div class="card-point"><strong>Factual Verification:</strong> Grounded attribution assertions achieving verified factual fidelity across multilingual queries.</div>
-
-            </div>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">LangGraph</span>
-
-              <span class="spec-tag">FAISS HNSW</span>
-
-              <span class="spec-tag">Cross-Encoder</span>
-
-              <span class="spec-tag">BM25</span>
-
-              <span class="spec-tag">Redis Cache</span>
-
-            </div>
-
-            <div class="card-bottom">
-              <button class="btn-inspect-arch" data-arch="multilingual-rag" title="View 5-agent LangGraph reflection loop & FAISS HNSW pipeline">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Architecture Flow</span>
-              </button>
-
-              <a href="https://github.com/OmarAbdelhamidAly/multilingual-rag-system" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 4: Insightify -->
-
-          <article class="system-card" data-category="agentic">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Autonomous BI</span>
-
-              <span class="metric-flag">ReAct SQL Planning</span>
-
-            </div>
-
-            <h3 class="card-heading">Insightify &mdash; Agentic Business Intelligence Platform</h3>
-
-            <p class="card-summary">
-
-              Autonomous business intelligence platform where agents decompose natural language queries into multi-step SQL plans, execute across relational databases, evaluate query correctness, and surface actionable insights with automated visualization.
-
-            </p>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">LangChain</span>
-
-              <span class="spec-tag">FastAPI</span>
-
-              <span class="spec-tag">SQLAlchemy</span>
-
-              <span class="spec-tag">PostgreSQL</span>
-
-              <span class="spec-tag">ReAct</span>
-
-            </div>
-
-            <div class="card-bottom">
-
-              <a href="https://github.com/OmarAbdelhamidAly/insightify-agentic-bi-platform" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 5: LoRA E-Commerce -->
-
-          <article class="system-card" data-category="serving rag">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Semantic Search</span>
-
-              <span class="metric-flag">1M+ SKUs &bull; Sub-second</span>
-
-            </div>
-
-            <h3 class="card-heading">LoRA-Finetuned E-Commerce Semantic Search</h3>
-
-            <p class="card-summary">
-
-              Fine-tuned dual-encoder bi-encoder embeddings via LoRA (~90% parameter reduction) with FAISS vector indexing over 1M+ product SKUs. Engineered a stateful LangGraph conversational workflow orchestrating FLAN-T5 for context-aware recommendations.
-
-            </p>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">LoRA / PEFT</span>
-
-              <span class="spec-tag">LangGraph</span>
-
-              <span class="spec-tag">FAISS</span>
-
-              <span class="spec-tag">FLAN-T5</span>
-
-              <span class="spec-tag">PyTorch</span>
-
-            </div>
-
-            <div class="card-bottom">
-
-              <a href="https://github.com/OmarAbdelhamidAly/lora-finetuned-langgraph-ecommerce-search" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 6: Sports Analytics -->
-
-          <article class="system-card" data-category="vision">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Edge Computer Vision</span>
-
-              <span class="metric-flag">30 FPS Inference</span>
-
-            </div>
-
-            <h3 class="card-heading">Sports Analytics &mdash; YOLOv8 + ByteTrack</h3>
-
-            <p class="card-summary">
-
-              Perspective-corrected player and ball tracking pipeline with real-time velocity estimation, homography transformation, and spatiotemporal heatmap generation deployed on live broadcast football footage maintaining stable 30 FPS inference.
-
-            </p>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">YOLOv8</span>
-
-              <span class="spec-tag">ByteTrack</span>
-
-              <span class="spec-tag">OpenCV</span>
-
-              <span class="spec-tag">Homography</span>
-
-            </div>
-
-            <div class="card-bottom">
-
-              <a href="https://github.com/OmarAbdelhamidAly/yolo-bytetrack-perspective-sports-analytics" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 7: Dockerized MLOps -->
-
-          <article class="system-card" data-category="mlops">
-
-            <div class="card-top">
-
-              <span class="tech-domain">MLOps &amp; Infrastructure</span>
-
-              <span class="metric-flag">Automated CI/CD</span>
-
-            </div>
-
-            <h3 class="card-heading">Dockerized MLOps Pipeline &mdash; Model Serving</h3>
-
-            <p class="card-summary">
-
-              Fully containerized ML inference pipeline featuring Docker multi-stage builds, automated GitHub Actions CI/CD workflows, model versioning registries, and Prometheus latency monitoring ensuring zero-downtime rolling updates.
-
-            </p>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">Docker</span>
-
-              <span class="spec-tag">GitHub Actions</span>
-
-              <span class="spec-tag">FastAPI</span>
-
-              <span class="spec-tag">Prometheus</span>
-
-            </div>
-
-            <div class="card-bottom">
-
-              <a href="https://github.com/OmarAbdelhamidAly/dockerized-mlops-malware-inference" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 8: AWS Solutions Architect IaC -->
-
-          <article class="system-card" data-category="mlops">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Cloud Infrastructure</span>
-
-              <span class="metric-flag">Terraform / HCL</span>
-
-            </div>
-
-            <h3 class="card-heading">AWS Solutions Architect &mdash; Infrastructure as Code</h3>
-
-            <p class="card-summary">
-
-              Production-ready Terraform/HCL infrastructure modules provisioning multi-AZ VPCs, EKS clusters, SageMaker distributed training endpoints, Aurora Serverless v2, IAM least-privilege security roles, and CloudWatch metrics.
-
-            </p>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">Terraform</span>
-
-              <span class="spec-tag">AWS EKS</span>
-
-              <span class="spec-tag">SageMaker</span>
-
-              <span class="spec-tag">IAM Security</span>
-
-            </div>
-
-            <div class="card-bottom">
-
-              <a href="https://github.com/OmarAbdelhamidAly/AWS-SAA" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- Card 9: Traffic DeepSORT -->
-
-          <article class="system-card" data-category="vision">
-
-            <div class="card-top">
-
-              <span class="tech-domain">Edge Vision</span>
-
-              <span class="metric-flag">Identity-Preserving MOT</span>
-
-            </div>
-
-            <h3 class="card-heading">Traffic Analysis Pipeline &mdash; YOLOv8 + DeepSORT</h3>
-
-            <p class="card-summary">
-
-              Vehicle detection, identity-preserving multi-object tracking, and optical speed estimation across multi-lane traffic camera feeds, deployed with automated incident logging and high-concurrency stream ingestion.
-
-            </p>
-
-            <div class="card-specs">
-
-              <span class="spec-tag">YOLOv8</span>
-
-              <span class="spec-tag">DeepSORT</span>
-
-              <span class="spec-tag">Edge Vision</span>
-
-              <span class="spec-tag">OpenCV</span>
-
-            </div>
-
-            <div class="card-bottom">
-
-              <a href="https://github.com/OmarAbdelhamidAly/yolov8-deepsort-traffic-analysis-pipeline" target="_blank" rel="noopener" class="card-link">
-
-                <span>Inspect Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-            </div>
-
-          </article>
-
-
-
-        </div>
-
-
-
       </div>
-
     </section>
 
-    <!-- ==================== 01.5 INTERACTIVE SYSTEMS LABORATORY ==================== -->
-    <section class="content-section playground-section" id="playground">
+    <!-- ==================== ARCHITECTURE & TRADE-OFF REFERENCE ==================== -->
+    <section class="content-section defer-render" id="playground">
       <div class="container">
-        <div class="section-title-wrap">
-          <div class="section-label">Interactive Systems Laboratory</div>
-          <h2 class="section-heading">Live Topology &amp; Inference Simulation</h2>
-          <p class="section-subheading">
-            Experience real-time telemetry across our production multi-agent state machines, hybrid retrieval pipelines, and policy invariance algorithms.
-          </p>
+        <div class="section-header-row">
+          <h2 class="section-heading">Architecture &amp; Decision Records</h2>
+          <div class="section-meta">Verified execution pipelines &amp; engineering trade-offs</div>
         </div>
 
-        <div class="terminal-shell">
-          <!-- Terminal Window Header -->
-          <div class="terminal-header">
-            <div class="terminal-controls">
-              <span class="ctrl-dot red"></span>
-              <span class="ctrl-dot yellow"></span>
-              <span class="ctrl-dot green"></span>
-            </div>
-            <div class="terminal-title">oa-systems-console :: production-runtime-v2.8</div>
-            <div class="terminal-badge">
-              <span class="pulse-beacon"></span>
-              <span>LIVE CLUSTER</span>
-            </div>
-          </div>
-
-          <!-- Simulation Tab Selector -->
-          <div class="sim-tabs">
-            <button class="sim-tab active" data-sim="schoolify">
+        <div class="arch-explorer">
+          <div class="arch-tabs" role="tablist" aria-label="Select architecture specification">
+            <button type="button" class="arch-tab active" data-arch-tab="schoolify" role="tab" aria-selected="true">
               <span class="tab-num">01</span>
-              <span class="tab-label">Schoolify Multi-Agent Router (LangGraph)</span>
+              <span>Schoolify Router</span>
             </button>
-            <button class="sim-tab" data-sim="rag">
+            <button type="button" class="arch-tab" data-arch-tab="care-rag" role="tab" aria-selected="false">
               <span class="tab-num">02</span>
-              <span class="tab-label">Hybrid RAG &amp; Cross-Encoder (Qdrant + BM25)</span>
+              <span>CARE-RAG Gate</span>
             </button>
-            <button class="sim-tab" data-sim="invgrpo">
+            <button type="button" class="arch-tab" data-arch-tab="inv-grpo" role="tab" aria-selected="false">
               <span class="tab-num">03</span>
-              <span class="tab-label">Inv-GRPO Semantic Invariance Check (SLM)</span>
+              <span>Inv-GRPO Training</span>
             </button>
-            <button class="sim-tab" data-sim="carerag">
+            <button type="button" class="arch-tab" data-arch-tab="arabic-llm" role="tab" aria-selected="false">
               <span class="tab-num">04</span>
-              <span class="tab-label">CARE-RAG Conformal Gate (NLI)</span>
+              <span>Arabic LLM Serving</span>
             </button>
           </div>
 
-          <!-- Simulation Console Body -->
-          <div class="terminal-body">
-            <div class="sim-config-bar">
-              <div class="sim-input-preview">
-                <span class="sim-prompt-label">PAYLOAD_INPUT:</span>
-                <span class="sim-prompt-text" id="simPromptDisplay">"Calculate Navier-Stokes pressure Poisson gradient and output LaTeX derivation + Python solver"</span>
-              </div>
-              <button class="btn-run-sim" id="runSimBtn">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                <span>Run Simulation</span>
-              </button>
-            </div>
-
-            <!-- Terminal Output Stream -->
-            <div class="terminal-stream" id="terminalStream">
-              <div class="log-line info"><span class="log-ts">[0.00ms]</span> <span class="log-scope">[AI-GATEWAY]</span> Initialized session auth &amp; token-bucket rate limiter. Ready for simulation.</div>
-              <div class="log-line dim"><span class="log-ts">[0.10ms]</span> Press "Run Simulation" to execute live state machine routing and stream telemetry logs.</div>
-            </div>
-
-            <!-- Real-Time Telemetry Bar -->
-            <div class="telemetry-bar">
-              <div class="telemetry-cell">
-                <span class="t-label">STATE:</span>
-                <span class="t-val ready" id="simStateBadge">IDLE</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-label">EXECUTION TIME:</span>
-                <span class="t-val" id="simTimeMetric">0.0 ms</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-label">CACHE HIT:</span>
-                <span class="t-val" id="simCacheMetric">--</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-label">GUARDRAIL VERIFICATION:</span>
-                <span class="t-val" id="simGuardMetric">--</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-label">TOKENS / SEC:</span>
-                <span class="t-val" id="simTpsMetric">--</span>
-              </div>
-            </div>
+          <div class="arch-panel" id="archExplorerPanel">
+            <!-- Populated cleanly from architecturesData in app.js -->
           </div>
         </div>
       </div>
     </section>
 
-
-    <!-- ==================== 03. APPLIED RESEARCH & R&D ==================== -->
-
-    <section class="content-section" id="research">
-
+    <!-- ==================== APPLIED RESEARCH & MANUSCRIPTS ==================== -->
+    <section class="content-section defer-render" id="research">
       <div class="container">
-
-        
-
-        <div class="section-title-wrap">
-
-          <div class="section-label">02. Applied Research &amp; R&amp;D</div>
-
-          <h2 class="section-heading">Empirical Reasoning &amp; Knowledge Retrieval</h2>
-
-          <p class="section-subheading">
-
-            Applied research at Orange Innovation Labs and graduate-level implementations bridging dense retrieval, small model reasoning, and knowledge graphs.
-
-          </p>
-
+        <div class="section-header-row">
+          <h2 class="section-heading">Applied Research &amp; Manuscripts</h2>
+          <div class="section-meta">Empirical SLM alignment, selective RAG &amp; graph retrieval</div>
         </div>
 
+        <div class="research-list">
 
-
-        <div class="research-grid">
-
-
-
-          <!-- Project 1: Orange Innovation Labs -->
-
-          <div class="research-entry">
-
-            <div class="entry-meta">
-
-              <span class="meta-tag applied-rd">Applied R&amp;D Initiative</span>
-
-              <span class="meta-journal">Orange Innovation Egypt</span>
-
-              <span class="meta-date">2026 &mdash; Present</span>
-
+          <article class="research-row">
+            <div class="research-meta-line">
+              <span><strong>Applied R&amp;D</strong> &middot; Orange Innovation Egypt (under Dr. Ghada Soliman)</span>
+              <span>2026 &mdash; Present</span>
             </div>
-
-
-
-            <h3 class="entry-title">
-
+            <h3 class="research-title">
               Reduction Ladder: Diagnosing &amp; Resolving Code SLM Shortcut Mimicry
-
             </h3>
-
-
-
-            <p class="entry-abstract">
-
-              Conducted under Dr. Ghada Soliman. Investigates template memorization versus genuine algorithmic reasoning in code Small Language Models. We established the 6-tier <em>Reduction Ladder</em> diagnostic evaluating collapse bounds across 664 coding tasks under semantics-preserving AST mutations, and formulated <strong>Inv-GRPO</strong> to enforce cross-perturbation invariance.
-
+            <p class="research-abstract">
+              Investigates template memorization versus genuine algorithmic reasoning in small code language models. Formulated the 6-tier <em>Reduction Ladder</em> diagnostic over <strong>664 tasks</strong> (HumanEval &amp; EvoEval) under semantics-preserving AST mutations, and derived <strong>Inv-GRPO</strong> (Invariance-Regularized Policy Optimization) to shift collapse bounds (&Delta;&ell;* &ge; 2) with <strong>0ms inference latency penalty</strong> under &le;8GB edge VRAM.
             </p>
-
-
-
-            <div class="benchmark-pills">
-
-              <div class="pill-stat">
-
-                <span class="stat-name">Novel Algorithm</span>
-
-                <span class="stat-val">Invariance-Regularized Policy Optimization (Inv-GRPO)</span>
-
+            <div class="research-bottom">
+              <span class="research-stats-inline">Qwen2.5-Coder (1.5B/7B) &middot; 664 Tasks &middot; 0ms Inference Penalty</span>
+              <div class="system-actions">
+                <a href="https://github.com/OmarAbdelhamidAly/diagnosing-resolving-code-slm-mimicry" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                <button type="button" class="action-text-btn btn-inspect-arch" data-arch="inv-grpo">Algorithm Flow &rarr;</button>
+                <button type="button" class="action-text-btn btn-cite-bibtex" data-cite="reduction-ladder">BibTeX</button>
               </div>
+            </div>
+          </article>
 
-              <div class="pill-stat">
-
-                <span class="stat-name">Resource Budget</span>
-
-                <span class="stat-val">&le;8GB Edge VRAM Bounds</span>
-
+          <article class="research-row">
+            <div class="research-meta-line">
+              <span><strong>Research Paper &amp; Empirical Suite</strong> &middot; Selective RAG &amp; Conformal Abstention</span>
+              <span>1,400 Evaluation &amp; Calibration Queries</span>
+            </div>
+            <h3 class="research-title">
+              CARE-RAG: Cost-Aware Adaptive Retrieval &amp; Conformal Evidence-Based Abstention for SLMs
+            </h3>
+            <p class="research-abstract">
+              Empirical research study and LaTeX manuscript resolving both indiscriminate over-retrieval and compulsive confabulation in frozen edge SLMs (<code>Qwen2.5-3B-Instruct</code> 4-bit). Combines prefix-entropy complexity routing (<code>C0/C1/C2</code>), monotonic multi-hop gain locks, 15ms DeBERTa-NLI conflict verification, and conformal risk calibration evaluated across PopQA, RGB Negative Rejection, and HotpotQA-GRAB with 95% CIs and paired bootstrap significance tests.
+            </p>
+            <div class="research-bottom">
+              <span class="research-stats-inline">85.3% EM PopQA (90.7% cov.) &middot; 67.5% RGB Misleading Det. &middot; 2.7&times; EM HotpotQA-GRAB &middot; +26.0% CAR (NLI ablation)</span>
+              <div class="system-actions">
+                <a href="https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models" target="_blank" rel="noopener" class="action-text-link">Code &amp; Paper &#8599;</a>
+                <button type="button" class="action-text-btn btn-inspect-arch" data-arch="care-rag">Algorithm Flow &rarr;</button>
+                <button type="button" class="action-text-btn btn-cite-bibtex" data-cite="care-rag">BibTeX</button>
               </div>
-
-              <div class="pill-stat">
-
-                <span class="stat-name">Latency Impact</span>
-
-                <span class="stat-val">0ms inference penalty</span>
-
-              </div>
-
             </div>
+          </article>
 
-
-
-            <div class="entry-actions">
-
-              <a href="https://github.com/OmarAbdelhamidAly/diagnosing-resolving-code-slm-mimicry" target="_blank" rel="noopener" class="btn-action-primary">
-
-                <span>View Research Repository</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-              <button class="btn-inspect-arch" data-arch="inv-grpo" title="Inspect Inv-GRPO algorithm topology">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Algorithm Flow</span>
-              </button>
-              <button class="btn-cite-bibtex" data-cite="reduction-ladder" title="Copy BibTeX Citation">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span>Cite BibTeX</span>
-              </button>
-
+          <article class="research-row">
+            <div class="research-meta-line">
+              <span><strong>M.Sc. Research Implementation</strong> &middot; Faculty of Computers &amp; AI, Benha University</span>
+              <span>Coursework R&amp;D</span>
             </div>
-
-          </div>
-
-
-
-          <!-- Project 2: Benha University M.Sc. Research Implementation -->
-
-          <div class="research-entry">
-
-            <div class="entry-meta">
-
-              <span class="meta-tag msc-research">M.Sc. Research Implementation</span>
-
-              <span class="meta-journal">Faculty of Computers &amp; AI &bull; Benha University</span>
-
-              <span class="meta-date">Coursework R&amp;D</span>
-
-            </div>
-
-
-
-            <h3 class="entry-title">
-
+            <h3 class="research-title">
               NT-sMoCo: Dense Retrieval &amp; Contrastive Learning for Incomplete Knowledge-Based QA
-
             </h3>
-
-
-
-            <p class="entry-abstract">
-
-              Graduate research project implementing and benchmarking the NT-sMoCo architecture for question answering over incomplete Knowledge Bases (simulating 30% to 100% Freebase coverage). Formulated a Normalized-Temperature Scaled Momentum Contrastive framework with a Dual-BERT dense retrieval backbone and a 2-layer Graph Attention Network (GATv2) for multi-hop subgraph entity traversal.
-
+            <p class="research-abstract">
+              Re-implemented and extended dense KBQA research simulating 30%–100% Freebase coverage. Formulated a Normalized-Temperature Scaled Momentum Contrastive Dual-BERT retrieval backbone with hard-negative mining and a 2-layer <strong>GATv2</strong> over multi-hop subgraphs, replicating <strong>+7.9% Hits@1</strong> over prior baselines on WebQSP (<em>p</em> &lt; 0.0001).
             </p>
-
-
-
-            <div class="benchmark-pills">
-
-              <div class="pill-stat">
-
-                <span class="stat-name">Architecture</span>
-
-                <span class="stat-val">Dual-BERT + GATv2 PyTorch</span>
-
+            <div class="research-bottom">
+              <span class="research-stats-inline">Dual-BERT DPR + GATv2 PyTorch &middot; WebQSP Benchmark &middot; +7.9% Hits@1</span>
+              <div class="system-actions">
+                <a href="https://github.com/OmarAbdelhamidAly/nt-smoco-kbqa" target="_blank" rel="noopener" class="action-text-link">Repository &#8599;</a>
+                <a href="https://doi.org/10.1016/j.eswa.2025.129025" target="_blank" rel="noopener" class="action-text-link">DOI Reference &#8599;</a>
+                <button type="button" class="action-text-btn btn-cite-bibtex" data-cite="nt-smoco">BibTeX</button>
               </div>
-
-              <div class="pill-stat">
-
-                <span class="stat-name">Evaluation</span>
-
-                <span class="stat-val">WebQSP Benchmark</span>
-
-              </div>
-
-              <div class="pill-stat">
-
-                <span class="stat-name">Graph Sparsity</span>
-
-                <span class="stat-val">30% &ndash; 100% Coverage Bounds</span>
-
-              </div>
-
             </div>
-
-
-
-            <div class="entry-actions">
-
-              <a href="https://github.com/OmarAbdelhamidAly/nt-smoco-kbqa" target="_blank" rel="noopener" class="btn-action-primary">
-
-                <span>View Implementation Code</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-              <a href="https://doi.org/10.1016/j.eswa.2025.129025" target="_blank" rel="noopener" class="btn-action-secondary">
-
-                <span>View Paper Reference</span>
-
-              </a>
-              <button class="btn-cite-bibtex" data-cite="nt-smoco" title="Copy BibTeX Citation">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span>Cite BibTeX</span>
-              </button>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- Project 3: CARE-RAG -->
-
-          <div class="research-entry research-entry-wide">
-
-            <div class="entry-meta">
-
-              <span class="meta-tag applied-rd">Research Paper &amp; Empirical Suite</span>
-
-              <span class="meta-journal">Selective RAG &amp; Conformal Abstention</span>
-
-              <span class="meta-date">1,400 Queries</span>
-
-            </div>
-
-            <h3 class="entry-title">
-
-              CARE-RAG: Cost-Aware Adaptive Retrieval &amp; Conformal Evidence-Based Abstention for Small Language Models
-
-            </h3>
-
-            <p class="entry-abstract">
-
-              Independent research study and accompanying LaTeX manuscript solving both indiscriminate over-retrieval and compulsive confabulation in frozen SLMs (<code>Qwen2.5-3B-Instruct</code> 4-bit). Combines complexity-aware routing (<code>C0/C1/C2</code>), monotonic multi-hop gain checks, 15ms DeBERTa-NLI conflict verification, and conformal risk calibration across 1,400 evaluation and calibration queries (PopQA, RGB Negative Rejection, and HotpotQA-GRAB) with 95% CIs and paired bootstrap testing.
-
-            </p>
-
-            <div class="benchmark-pills">
-
-              <div class="pill-stat">
-
-                <span class="stat-name">PopQA (N=300)</span>
-
-                <span class="stat-val">85.3% EM &bull; 90.7% Coverage</span>
-
-              </div>
-
-              <div class="pill-stat">
-
-                <span class="stat-name">RGB Misleading</span>
-
-                <span class="stat-val">67.5% Det. &bull; AURC 0.407</span>
-
-              </div>
-
-              <div class="pill-stat">
-
-                <span class="stat-name">HotpotQA-GRAB</span>
-
-                <span class="stat-val">2.7&times; EM &bull; +26.0% NLI CAR</span>
-
-              </div>
-
-            </div>
-
-            <div class="entry-actions">
-
-              <a href="https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models" target="_blank" rel="noopener" class="btn-action-primary">
-
-                <span>View Research Repository &amp; Paper</span>
-
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-
-              </a>
-
-              <button class="btn-inspect-arch" data-arch="care-rag" title="Inspect CARE-RAG routing &amp; conformal abstention pipeline">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Algorithm Flow</span>
-              </button>
-
-              <button class="btn-cite-bibtex" data-cite="care-rag" title="Copy BibTeX Citation">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span>Cite BibTeX</span>
-              </button>
-
-            </div>
-
-          </div>
-
-
+          </article>
 
         </div>
-
-
-
       </div>
-
     </section>
 
-
-
-    <!-- ==================== 03. TRAJECTORY & FELLOWSHIPS ==================== -->
-
-    <section class="content-section" id="experience">
-
+    <!-- ==================== EXPERIENCE & ACADEMIC TRAJECTORY ==================== -->
+    <section class="content-section defer-render" id="experience">
       <div class="container">
-
-        
-
-        <div class="section-title-wrap">
-
-          <div class="section-label">03. Trajectory &amp; Fellowships</div>
-
-          <h2 class="section-heading">Professional Career &amp; Research Fellowships</h2>
-
-          <p class="section-subheading">
-
-            A progression through competitive national tech initiatives, selective R&amp;D labs, and enterprise infrastructure tracks.
-
-          </p>
-
+        <div class="section-header-row">
+          <h2 class="section-heading">Experience &amp; Education</h2>
+          <div class="section-meta">2020 &mdash; Present</div>
         </div>
 
+        <div class="experience-list">
 
-
-        <div class="timeline">
-
-
-
-          <!-- 1. Orange Innovation -->
-
-          <div class="timeline-item active">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">Jul 2026 &mdash; Present</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">AI R&amp;D Engineer (Applied Research Track)</h3>
-
-                <span class="timeline-company">Orange Innovation Egypt</span>
-
+          <div class="exp-row active">
+            <div class="exp-period">Jul 2026 &mdash; Present</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">AI R&amp;D Engineer (Applied Research Track)</h3>
+                <span class="exp-org">Orange Innovation Egypt</span>
               </div>
-
-              <p class="timeline-desc">
-
-                Conducting applied AI research on Code SLM reasoning vs. template memorization under Dr. Ghada Soliman. Formulated the 6-tier <em>Reduction Ladder</em> diagnostic and designed the <strong>Inv-GRPO</strong> mitigation algorithm. Evaluating open-weight LLMs, RLVR alignment, and multi-agent reasoning workflows for enterprise telecommunications edge infrastructure.
-
+              <p class="exp-desc">
+                Conducting applied research on Code SLM reasoning vs. shortcut memorization under Dr. Ghada Soliman (<em>Reduction Ladder</em> &amp; <strong>Inv-GRPO</strong>). Evaluating open-weight LLMs, RLVR alignment, and multi-agent reasoning under &le;8GB VRAM constraints with zero inference latency penalty.
               </p>
-
             </div>
-
           </div>
 
-
-
-          <!-- 2. Benha University M.Sc. -->
-
-          <div class="timeline-item active">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">Mar 2026 &mdash; Present</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">M.Sc. Candidate in Artificial Intelligence</h3>
-
-                <span class="timeline-company">Faculty of Computers &amp; AI &bull; Benha University</span>
-
+          <div class="exp-row active">
+            <div class="exp-period">Mar 2026 &mdash; Present</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">M.Sc. Candidate in Artificial Intelligence</h3>
+                <span class="exp-org">Faculty of Computers &amp; AI, Benha University</span>
               </div>
-
-              <p class="timeline-desc">
-
-                Researching graph neural architectures, conformal selective retrieval (<strong>CARE-RAG</strong>), and reasoning mechanisms in language models. Graduate research in dense retrieval &amp; GraphRAG implementations (<strong>NT-sMoCo</strong>).
-
+              <p class="exp-desc">
+                Researching graph neural architectures, conformal selective retrieval (<strong>CARE-RAG</strong>), and reasoning mechanisms in language models alongside dense KBQA research (<strong>NT-sMoCo</strong>).
               </p>
-
             </div>
-
           </div>
 
-
-
-          <!-- 3. Independent Contractor (Schoolify & Researcher-Room) -->
-
-          <div class="timeline-item active">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">Apr 2025 &mdash; Present</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">Lead AI Systems &amp; Distributed Architect</h3>
-
-                <span class="timeline-company">Independent Contractor &bull; Confidential Client Engagements</span>
-
+          <div class="exp-row active">
+            <div class="exp-period">Apr 2025 &mdash; Present</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">Lead AI Systems &amp; Distributed Architect</h3>
+                <span class="exp-org">Independent Contractor (NDA Client Engagements)</span>
               </div>
-
-              <p class="timeline-desc">
-
-                Contracted under NDAs to architect production-grade AI platforms: engineered a high-concurrency share-nothing microservices cluster using <strong>FastAPI</strong>, an autonomous AI Gateway, 5 domain-isolated <strong>PostgreSQL</strong> databases, and a pedagogical <strong>LangGraph</strong> multi-agent router with <strong>Qdrant</strong> and real-time guardrails (Schoolify AI). Previously delivered a collaborative knowledge platform on <strong>Amazon EKS</strong> via <strong>Terraform (IaC)</strong>, real-time <strong>WebSockets</strong>, and <strong>Celery + Redis</strong> document indexing with <strong>pgvector</strong> and 3D knowledge graphs (Researcher-Room).
-
+              <p class="exp-desc">
+                Architected a high-concurrency share-nothing microservices cluster with <strong>FastAPI</strong>, unified AI Gateway, 5 isolated PostgreSQL DBs, and a <strong>LangGraph</strong> multi-agent router with <strong>Qdrant</strong> and NeMo guardrails (Schoolify AI). Previously delivered a collaborative research platform on <strong>Amazon EKS</strong> via <strong>Terraform (IaC)</strong>, Jenkins CI/CD, WebSockets, Celery + Redis, and pgvector (Researcher Room).
               </p>
-
             </div>
-
           </div>
 
-
-
-          <!-- 4. NTI -->
-
-          <div class="timeline-item">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">Jan 2026 &mdash; Apr 2026</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">Agentic AI Systems Engineer (Applied Fellowship)</h3>
-
-                <span class="timeline-company">National Telecommunication Institute (NTI)</span>
-
+          <div class="exp-row">
+            <div class="exp-period">Jan 2026 &mdash; Apr 2026</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">Agentic AI Systems Engineer (Applied Fellowship)</h3>
+                <span class="exp-org">National Telecommunication Institute (NTI)</span>
               </div>
-
-              <p class="timeline-desc">
-
-                Engineered production-ready LangGraph multi-agent pipelines leveraging ReAct reasoning loops and ColPali multimodal retrieval. Architected a 4-layer microservices backend featuring Human-in-the-Loop checkpoints (AsyncRedisSaver) and established system observability via Prometheus and Grafana tracking p50/p95/p99 inference latency.
-
+              <p class="exp-desc">
+                Engineered production LangGraph pipelines leveraging ReAct reasoning loops, ColPali multimodal retrieval, stateful HITL checkpoints (AsyncRedisSaver), self-healing SQL generation, and Prometheus/Grafana latency telemetry.
               </p>
-
             </div>
-
           </div>
 
-
-
-          <!-- 5. Orange Digital Center Level 3 -->
-
-          <div class="timeline-item">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">Nov 2024 &mdash; Jan 2025</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">AI Engineer (Advanced Track)</h3>
-
-                <span class="timeline-company">Orange Digital Center Egypt &bull; Level 3</span>
-
+          <div class="exp-row">
+            <div class="exp-period">Nov 2024 &mdash; Jan 2025</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">AI Engineer (Advanced Track)</h3>
+                <span class="exp-org">Orange Digital Center Egypt &bull; Level 3</span>
               </div>
-
-              <p class="timeline-desc">
-
-                Deployed real-time YOLOv8 pose estimation on edge infrastructure with 30 FPS inference. Fine-tuned BERT embeddings for domain-specific text classification (92% live accuracy), and engineered GAN augmentation pipelines (DCGAN, WGAN, VAE) achieving 40% visual synthesis quality gain (FID).
-
+              <p class="exp-desc">
+                Deployed real-time YOLOv8 pose estimation on constrained edge hardware at 30 FPS, fine-tuned BERT classification embeddings (92% accuracy), and built DCGAN/WGAN/VAE augmentation pipelines improving FID by 40%.
               </p>
-
             </div>
-
           </div>
 
-
-
-          <!-- 6. DEBI AWS Fellowship -->
-
-          <div class="timeline-item">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">Jun 2024 &mdash; Oct 2024</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">AWS Machine Learning Fellow (MCIT Scholarship)</h3>
-
-                <span class="timeline-company">Digital Egypt Builders Initiative (DEBI &bull; MCIT)</span>
-
+          <div class="exp-row">
+            <div class="exp-period">Jun 2024 &mdash; Oct 2024</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">AWS Machine Learning Fellow (MCIT Scholarship)</h3>
+                <span class="exp-org">Digital Egypt Builders Initiative (DEBI)</span>
               </div>
-
-              <p class="timeline-desc">
-
-                Selective national scholarship by the Ministry of Communications &amp; Information Technology. Provisioned scalable MLOps workflows on AWS SageMaker, integrated MLflow model registries, and automated distributed training (DDP) to highly available REST API endpoints.
-
+              <p class="exp-desc">
+                Provisioned scalable MLOps pipelines on AWS SageMaker with MLflow governance registries and automated distributed multi-GPU training (DDP) to highly available REST endpoints.
               </p>
-
             </div>
-
           </div>
 
-
-
-          <!-- 7. Arab Open University B.Sc. -->
-
-          <div class="timeline-item">
-
-            <div class="timeline-marker"></div>
-
-            <div class="timeline-date">2020 &mdash; 2024</div>
-
-            <div class="timeline-body">
-
-              <div class="timeline-title-row">
-
-                <h3 class="timeline-role">B.Sc. in Computer Science &amp; Artificial Intelligence</h3>
-
-                <span class="timeline-company">Arab Open University &bull; ICPC ECPC Finalist (Rank 4th)</span>
-
+          <div class="exp-row">
+            <div class="exp-period">2020 &mdash; 2024</div>
+            <div>
+              <div class="exp-header">
+                <h3 class="exp-role">B.Sc. in Computer Science &amp; Artificial Intelligence</h3>
+                <span class="exp-org">Arab Open University &bull; ICPC ECPC Finalist (Rank 4th)</span>
               </div>
-
-              <p class="timeline-desc">
-
+              <p class="exp-desc">
                 Built core algorithmic foundations in C++ competitive programming, data structures, deep learning, and distributed systems engineering, qualifying as an <strong>ICPC / ECPC Finalist</strong> (Ranked 4th at AOU).
-
               </p>
-
             </div>
-
           </div>
 
-
-
         </div>
-
-
-
       </div>
-
     </section>
 
-
-
-    <!-- ==================== 05. TECH STACK ==================== -->
-
-    <section class="content-section" id="stack">
-
+    <!-- ==================== CORE ENGINEERING STACK ==================== -->
+    <section class="content-section defer-render" id="stack">
       <div class="container">
-
-        
-
-        <div class="section-title-wrap">
-
-          <div class="section-label">04. Core Engineering Stack</div>
-
+        <div class="section-header-row">
           <h2 class="section-heading">Technical Stack &amp; Core Systems</h2>
-
-          <p class="section-subheading">
-
-            Classified by architectural layer and production responsibility.
-
-          </p>
-
+          <div class="section-meta">Organized by production layer</div>
         </div>
 
-
-
-        <div class="stack-grid">
-
-
-
-          <div class="stack-box">
-
-            <h3 class="box-title">Foundation Models &amp; Post-Training</h3>
-
-            <div class="box-subtitle">Alignment, Fine-Tuning &amp; Quantization</div>
-
-            <div class="box-tags">
-
-              <span class="chip">RLVR</span>
-
-              <span class="chip">Inv-GRPO</span>
-
-              <span class="chip">DPO / SimPO</span>
-
-              <span class="chip">SFT</span>
-
-              <span class="chip">LoRA / QLoRA</span>
-
-              <span class="chip">Unsloth</span>
-
-              <span class="chip">TRL</span>
-
-              <span class="chip">BitsAndBytes NF4</span>
-
-              <span class="chip">AWQ</span>
-
-              <span class="chip">Chain-of-Thought (CoT)</span>
-
+        <div class="spec-table">
+          <div class="spec-row">
+            <div class="spec-layer">
+              Foundation Models &amp; Alignment
+              <small>Post-Training &amp; Quantization</small>
             </div>
-
+            <div class="spec-values">
+              SFT &middot; RLHF &middot; RLVR &middot; GRPO / Inv-GRPO &middot; DPO / SimPO / KTO &middot; LoRA / QLoRA &middot; Unsloth &middot; TRL &middot; BitsAndBytes NF4 &middot; AWQ &middot; CoT
+            </div>
           </div>
 
-
-
-          <div class="stack-box">
-
-            <h3 class="box-title">Agentic AI &amp; Orchestration</h3>
-
-            <div class="box-subtitle">State Machines &amp; Autonomous Workflows</div>
-
-            <div class="box-tags">
-
-              <span class="chip">LangGraph</span>
-
-              <span class="chip">LangChain</span>
-
-              <span class="chip">ReAct Loops</span>
-
-              <span class="chip">Reflection Nodes</span>
-
-              <span class="chip">AsyncRedisSaver (HITL)</span>
-
-              <span class="chip">Tool Calling</span>
-
-              <span class="chip">Self-Healing SQL</span>
-
-              <span class="chip">Pydantic Schemas</span>
-
+          <div class="spec-row">
+            <div class="spec-layer">
+              Agentic AI &amp; Orchestration
+              <small>State Machines &amp; Tool Use</small>
             </div>
-
+            <div class="spec-values">
+              LangGraph &middot; LangChain &middot; Multi-Agent Topologies &middot; ReAct Loops &middot; Reflection Nodes &middot; AsyncRedisSaver (HITL) &middot; Self-Healing SQL &middot; NeMo Guardrails &middot; Pydantic
+            </div>
           </div>
 
-
-
-          <div class="stack-box">
-
-            <h3 class="box-title">Inference Serving &amp; GPUs</h3>
-
-            <div class="box-subtitle">High-Concurrency Low-Latency Serving</div>
-
-            <div class="box-tags">
-
-              <span class="chip">vLLM</span>
-
-              <span class="chip">NVIDIA Triton</span>
-
-              <span class="chip">PagedAttention</span>
-
-              <span class="chip">Continuous Batching</span>
-
-              <span class="chip">FlashAttention</span>
-
-              <span class="chip">FastAPI (Asyncio)</span>
-
-              <span class="chip">gRPC Proxies</span>
-
-              <span class="chip">KV-Cache Tuning</span>
-
+          <div class="spec-row">
+            <div class="spec-layer">
+              Inference Serving &amp; GPUs
+              <small>Low-Latency High Concurrency</small>
             </div>
-
+            <div class="spec-values">
+              vLLM &middot; NVIDIA Triton &middot; PagedAttention &middot; Continuous Batching &middot; FlashAttention &middot; TensorRT-LLM &middot; FastAPI (Asyncio) &middot; gRPC Proxies &middot; KV-Cache Tuning
+            </div>
           </div>
 
-
-
-          <div class="stack-box">
-
-            <h3 class="box-title">Retrieval &amp; Vector Databases</h3>
-
-            <div class="box-subtitle">Hybrid Search &amp; Knowledge Graphs</div>
-
-            <div class="box-tags">
-
-              <span class="chip">Qdrant</span>
-
-              <span class="chip">Databricks Vector Search</span>
-
-              <span class="chip">Neo4j (GraphRAG)</span>
-
-              <span class="chip">FAISS HNSW</span>
-
-              <span class="chip">ColPali Multimodal</span>
-
-              <span class="chip">Sparse BM25</span>
-
-              <span class="chip">Cross-Encoders</span>
-
-              <span class="chip">PostgreSQL (pgvector)</span>
-
+          <div class="spec-row">
+            <div class="spec-layer">
+              Retrieval &amp; Knowledge Graphs
+              <small>Hybrid Search &amp; Reranking</small>
             </div>
-
+            <div class="spec-values">
+              Qdrant &middot; Databricks Vector Search &middot; Neo4j (GraphRAG) &middot; FAISS HNSW &middot; ColPali Multimodal &middot; BM25 &middot; Cross-Encoders (DeBERTa-NLI) &middot; PostgreSQL (pgvector) &middot; RRF
+            </div>
           </div>
 
-
-
-          <div class="stack-box">
-
-            <h3 class="box-title">Distributed MLOps &amp; Cloud</h3>
-
-            <div class="box-subtitle">Infrastructure as Code &amp; Telemetry</div>
-
-            <div class="box-tags">
-
-              <span class="chip">Kubeflow (KFP v2)</span>
-
-              <span class="chip">Databricks Mosaic AI</span>
-
-              <span class="chip">Unity Catalog</span>
-
-              <span class="chip">Docker Multi-Stage</span>
-
-              <span class="chip">Kubernetes (EKS)</span>
-
-              <span class="chip">AWS SageMaker</span>
-
-              <span class="chip">Azure AI Foundry</span>
-
-              <span class="chip">Terraform (IaC)</span>
-
-              <span class="chip">MLflow</span>
-
-              <span class="chip">Prometheus</span>
-
-              <span class="chip">Grafana</span>
-
-              <span class="chip">GitHub Actions CI/CD</span>
-
+          <div class="spec-row">
+            <div class="spec-layer">
+              Distributed MLOps &amp; Cloud
+              <small>Infrastructure &amp; Telemetry</small>
             </div>
-
+            <div class="spec-values">
+              Databricks Mosaic AI &middot; Unity Catalog &middot; MLflow &middot; Kubeflow (KFP v2) &middot; Kubernetes (EKS) &middot; Docker Multi-Stage &middot; AWS SageMaker &middot; Azure AI Foundry &middot; Terraform IaC &middot; OpenTelemetry &middot; Prometheus &middot; Grafana
+            </div>
           </div>
 
-
-
-          <div class="stack-box">
-
-            <h3 class="box-title">Core Languages &amp; Fundamentals</h3>
-
-            <div class="box-subtitle">Algorithmic &amp; Systems Engineering</div>
-
-            <div class="box-tags">
-
-              <span class="chip">Python 3.11+</span>
-
-              <span class="chip">PyTorch 2.x</span>
-
-              <span class="chip">C++ (ICPC DSA)</span>
-
-              <span class="chip">SQL / Relational</span>
-
-              <span class="chip">Hugging Face</span>
-
-              <span class="chip">Linux / Bash</span>
-
-              <span class="chip">Git / CI-CD</span>
-
+          <div class="spec-row">
+            <div class="spec-layer">
+              Core Languages &amp; Vision
+              <small>Systems &amp; Edge Inference</small>
             </div>
-
+            <div class="spec-values">
+              Python 3.11+ &middot; PyTorch 2.x &middot; C++ (ICPC DSA) &middot; SQL / PostgreSQL &middot; Redis &middot; Celery &middot; YOLOv8 &middot; ByteTrack / DeepSORT &middot; Linux / Bash &middot; GitHub Actions / Jenkins
+            </div>
           </div>
-
-
-
         </div>
-
-
-
       </div>
-
     </section>
 
-
-
-    <!-- ==================== 06. VERIFIED CREDENTIALS ==================== -->
-
-    <section class="content-section" id="credentials">
-
+    <!-- ==================== VERIFIED CREDENTIALS ==================== -->
+    <section class="content-section defer-render" id="credentials">
       <div class="container">
-
-        
-
-        <div class="section-title-wrap">
-
-          <div class="section-label">05. Credentials &amp; Certifications</div>
-
-          <h2 class="section-heading">Certifications &amp; Honors</h2>
-
-          <p class="section-subheading">
-
-            Official cloud architecture credentials and competitive programming recognition.
-
-          </p>
-
+        <div class="section-header-row">
+          <h2 class="section-heading">Verified Certifications &amp; Honors</h2>
+          <div class="section-meta">Cloud architecture, GenAI &amp; competitive programming</div>
         </div>
 
+        <div class="cred-list">
 
-
-        <div class="credentials-matrix">
-
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag databricks">Databricks</span>
-
-              <div>
-
-                <h4 class="cred-headline">Databricks Certified Generative AI Engineer Associate</h4>
-
-                <div class="cred-detail">Databricks Verified &bull; Credential ID: 202466541 &bull; Dec 2026 &ndash; Dec 2028</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag highlight">Databricks</span>
+            <div>
+              <div class="cred-name">Databricks Certified Generative AI Engineer Associate</div>
+              <div class="cred-meta">Credential ID: 202466541 &bull; Dec 2026 &ndash; Dec 2028</div>
             </div>
-
-            <a href="https://credentials.databricks.com/77fd334c-ebd3-473c-946d-b2d8ec16a45b#acc.U3R0aXLf" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
-
+            <a href="https://credentials.databricks.com/77fd334c-ebd3-473c-946d-b2d8ec16a45b#acc.U3R0aXLf" target="_blank" rel="noopener" class="cred-verify">Verify &#8599;</a>
           </div>
 
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag aws">AWS</span>
-
-              <div>
-
-                <h4 class="cred-headline">Solutions Architect &ndash; Associate</h4>
-
-                <div class="cred-detail">Amazon Web Services &bull; Credly Verified &bull; Jul 2026</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag highlight">Microsoft</span>
+            <div>
+              <div class="cred-name">Azure AI Apps &amp; Agents Developer &ndash; Associate (AI-103)</div>
+              <div class="cred-meta">Microsoft Certified &bull; Sep 2026</div>
             </div>
-
-            <a href="https://www.credly.com/badges/991d0485-9af6-4d72-b12f-7ce99d38f272/public_url" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
-
+            <a href="https://learn.microsoft.com/api/credentials/share/en-us/OmarAbdelhamid-8655/5628E1B02C79DA17?sharingId=C1C86A19180C72A2" target="_blank" rel="noopener" class="cred-verify">Verify &#8599;</a>
           </div>
 
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag aws">AWS</span>
-
-              <div>
-
-                <h4 class="cred-headline">Machine Learning Engineer &ndash; Associate</h4>
-
-                <div class="cred-detail">Amazon Web Services &bull; Credly Verified &bull; Jan 2026</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag highlight">AWS</span>
+            <div>
+              <div class="cred-name">Solutions Architect &ndash; Associate</div>
+              <div class="cred-meta">Amazon Web Services &bull; Jul 2026</div>
             </div>
-
-            <a href="https://www.credly.com/badges/19e25546-2ade-4f45-bf50-3612dc9de2eb/public_url" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
-
+            <a href="https://www.credly.com/badges/991d0485-9af6-4d72-b12f-7ce99d38f272/public_url" target="_blank" rel="noopener" class="cred-verify">Verify &#8599;</a>
           </div>
 
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag aws">AWS</span>
-
-              <div>
-
-                <h4 class="cred-headline">AI Practitioner</h4>
-
-                <div class="cred-detail">Amazon Web Services &bull; Credly Verified &bull; Sep 2025</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag highlight">AWS</span>
+            <div>
+              <div class="cred-name">Machine Learning Engineer &ndash; Associate</div>
+              <div class="cred-meta">Amazon Web Services &bull; Jan 2026</div>
             </div>
-
-            <a href="https://www.credly.com/badges/b120869d-b214-4384-a9c6-8d1f77da7bc5" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
-
+            <a href="https://www.credly.com/badges/19e25546-2ade-4f45-bf50-3612dc9de2eb/public_url" target="_blank" rel="noopener" class="cred-verify">Verify &#8599;</a>
           </div>
 
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag aws">AWS</span>
-
-              <div>
-
-                <h4 class="cred-headline">Cloud Practitioner</h4>
-
-                <div class="cred-detail">Amazon Web Services &bull; Credly Verified &bull; Jun 2025</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag">AWS</span>
+            <div>
+              <div class="cred-name">AI Practitioner</div>
+              <div class="cred-meta">Amazon Web Services &bull; Sep 2025</div>
             </div>
-
-            <a href="https://www.credly.com/badges/1b9b8b87-ce01-441c-8f84-ed055ee9f07d/public_url" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
-
+            <a href="https://www.credly.com/badges/b120869d-b214-4384-a9c6-8d1f77da7bc5" target="_blank" rel="noopener" class="cred-verify">Verify &#8599;</a>
           </div>
 
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag azure">Azure</span>
-
-              <div>
-
-                <h4 class="cred-headline">Azure AI Apps &amp; Agents Developer &ndash; Associate</h4>
-
-                <div class="cred-detail">Microsoft Certified &bull; AI-103 &bull; Sep 2026</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag">AWS</span>
+            <div>
+              <div class="cred-name">Cloud Practitioner</div>
+              <div class="cred-meta">Amazon Web Services &bull; Jun 2025</div>
             </div>
-
-            <a href="https://learn.microsoft.com/api/credentials/share/en-us/OmarAbdelhamid-8655/5628E1B02C79DA17?sharingId=C1C86A19180C72A2" target="_blank" rel="noopener" class="cred-link">Verify Credential &rarr;</a>
-
+            <a href="https://www.credly.com/badges/1b9b8b87-ce01-441c-8f84-ed055ee9f07d/public_url" target="_blank" rel="noopener" class="cred-verify">Verify &#8599;</a>
           </div>
 
-
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag icpc">ICPC</span>
-
-              <div>
-
-                <h4 class="cred-headline">ICPC / ECPC Finalist</h4>
-
-                <div class="cred-detail">Ranked 4th at Arab Open University &bull; ECPC 2024 Qualifications</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag">ICPC</span>
+            <div>
+              <div class="cred-name">ICPC / ECPC Finalist</div>
+              <div class="cred-meta">Ranked 4th at Arab Open University &bull; ECPC 2024 Qualifications</div>
             </div>
-
-            <span class="cred-badge-honor">Rank 4th Finalist</span>
-
+            <span class="cred-meta">Rank 4th Honor</span>
           </div>
 
-
-
-          <!-- DeepLearning.AI Specializations -->
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag deeplearning">DeepLearning.AI</span>
-
-              <div>
-
-                <h4 class="cred-headline">Deep Learning, Generative AI &amp; NLP Mastery (39 Courses)</h4>
-
-                <div class="cred-detail">DeepLearning.AI &bull; Deep Learning Specialization, LLMs with LangChain &amp; NLP Transformers</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag">DeepLearning.AI</span>
+            <div>
+              <div class="cred-name">Deep Learning, Generative AI &amp; NLP Mastery (39 Courses)</div>
+              <div class="cred-meta">Deep Learning Specialization, LLMs with LangChain &amp; Transformers</div>
             </div>
-
-            <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/details/certifications/" target="_blank" rel="noopener" class="cred-link">View on LinkedIn &rarr;</a>
-
+            <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/details/certifications/" target="_blank" rel="noopener" class="cred-verify">LinkedIn &#8599;</a>
           </div>
 
-
-
-          <!-- IBM Applied AI & DevOps -->
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag ibm">IBM</span>
-
-              <div>
-
-                <h4 class="cred-headline">AI Agents, Applied AI &amp; Cloud DevOps (13 Courses)</h4>
-
-                <div class="cred-detail">IBM Professional Specializations &bull; AI Microservices, Cognitive Systems &amp; CI/CD Pipelines</div>
-
-              </div>
-
+          <div class="cred-row">
+            <span class="cred-issuer-tag">IBM &amp; KodeKloud</span>
+            <div>
+              <div class="cred-name">AI Agents, Applied AI &amp; Kubernetes/Terraform DevOps (13+ Courses)</div>
+              <div class="cred-meta">AI Microservices, Docker, CKA Kubernetes &amp; Terraform IaC</div>
             </div>
-
-            <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/details/certifications/" target="_blank" rel="noopener" class="cred-link">View on LinkedIn &rarr;</a>
-
+            <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/details/certifications/" target="_blank" rel="noopener" class="cred-verify">LinkedIn &#8599;</a>
           </div>
-
-
-
-          <!-- KodeKloud Infrastructure -->
-
-          <div class="credential-row">
-
-            <div class="cred-left">
-
-              <span class="cred-tag kodekloud">KodeKloud</span>
-
-              <div>
-
-                <h4 class="cred-headline">Cloud Infrastructure, Kubernetes (K8s) &amp; MLOps</h4>
-
-                <div class="cred-detail">KodeKloud &bull; Docker Containerization, CKA Kubernetes Architecture &amp; Terraform IaC</div>
-
-              </div>
-
-            </div>
-
-            <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/details/certifications/" target="_blank" rel="noopener" class="cred-link">Verify Curriculum &rarr;</a>
-
-          </div>
-
-
 
         </div>
-
-
-
       </div>
-
     </section>
 
-
-
-    <!-- ==================== 07. DIRECT COMMUNICATION ==================== -->
-
+    <!-- ==================== DIRECT CONTACT ==================== -->
     <section class="content-section" id="contact">
-
-      <div class="container contact-wrapper">
-
-        
-
-        <div class="contact-card">
-
-          <div class="section-label">06. Contact &amp; Collaboration</div>
-
-          <h2 class="contact-title">Let's Build Reliable AI Systems.</h2>
-
-          <p class="contact-subtitle">
-
-            Available for technical lead roles, applied research positions, and high-impact AI systems architecture advisory.
-
-          </p>
-
-
-
-          <div class="direct-methods">
-
-            
-
-            <div class="method-card">
-
-              <div class="method-header">Direct Email</div>
-
-              <div class="method-val">omarabdelhamid347@gmail.com</div>
-
-              <button class="btn-copy-method" data-copy="omarabdelhamid347@gmail.com">Copy to Clipboard</button>
-
-            </div>
-
-
-
-            <div class="method-card">
-
-              <div class="method-header">LinkedIn Network</div>
-
-              <div class="method-val">omar-abdelhamid-ai</div>
-
-              <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/" target="_blank" rel="noopener" class="btn-visit-method">View Profile &rarr;</a>
-
-            </div>
-
-
-
-            <div class="method-card">
-
-              <div class="method-header">GitHub Codebases</div>
-
-              <div class="method-val">@OmarAbdelhamidAly</div>
-
-              <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener" class="btn-visit-method">Inspect Repositories &rarr;</a>
-
-            </div>
-
-
-
+      <div class="container">
+        <div class="contact-block">
+          <div>
+            <h2 class="contact-headline">Let's Build Reliable AI Systems.</h2>
+            <p class="contact-sub">
+              Open to senior/mid-level AI Systems Engineer, LLM Infrastructure, and Applied R&amp;D roles across Cairo, GCC (UAE / KSA), and Global Remote teams.
+            </p>
           </div>
 
+          <div class="contact-links-list">
+            <div class="contact-link-row">
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-val">omarabdelhamid347@gmail.com</div>
+              </div>
+              <button type="button" class="action-text-btn btn-copy-method" data-copy="omarabdelhamid347@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-link-row">
+              <div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-val">omar-abdelhamid-ai</div>
+              </div>
+              <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/" target="_blank" rel="noopener" class="action-text-link">Connect &#8599;</a>
+            </div>
+
+            <div class="contact-link-row">
+              <div>
+                <div class="contact-label">GitHub</div>
+                <div class="contact-val">@OmarAbdelhamidAly</div>
+              </div>
+              <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener" class="action-text-link">Repositories &#8599;</a>
+            </div>
+
+            <div class="contact-link-row">
+              <div>
+                <div class="contact-label">Resume</div>
+                <div class="contact-val">Omar_Abdelhamid_AI_Resume.pdf</div>
+              </div>
+              <a href="assets/Omar_Abdelhamid_Resume.pdf" download="Omar_Abdelhamid_AI_Resume.pdf" class="action-text-link">Download &darr;</a>
+            </div>
+          </div>
         </div>
-
-
-
       </div>
-
     </section>
-
-
 
   </main>
 
-
-
-  <!-- ==================== COMMAND PALETTE (Ctrl+K) ==================== -->
-
-  <div class="palette-backdrop" id="paletteBackdrop">
-
-    <div class="palette-box">
-
-      <div class="palette-input-wrap">
-
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-
-        <input type="text" id="paletteInput" placeholder="Type a command or jump to section..." autocomplete="off">
-
-        <kbd class="palette-esc" id="closePaletteKey">ESC</kbd>
-
-      </div>
-
-      
-
-      <div class="palette-results" id="paletteResults">
-
-        <div class="palette-group-title">NAVIGATION</div>
-
-        <div class="palette-item" data-action="nav" data-target="#systems">
-
-          <span class="item-name">Production Systems &amp; Repositories</span>
-
-          <span class="item-shortcut">Jump</span>
-
-        </div>
-        <div class="palette-item" data-action="nav" data-target="#playground">
-          <span class="item-name">Systems Laboratory &amp; Live Simulation</span>
-          <span class="item-shortcut">Jump</span>
-        </div>
-
-        <div class="palette-item" data-action="nav" data-target="#research">
-
-          <span class="item-name">Applied Research &amp; M.Sc. Implementation</span>
-
-          <span class="item-shortcut">Jump</span>
-
-        </div>
-
-        <div class="palette-item" data-action="nav" data-target="#experience">
-
-          <span class="item-name">Career Trajectory &amp; Fellowships</span>
-
-          <span class="item-shortcut">Jump</span>
-
-        </div>
-
-        <div class="palette-item" data-action="nav" data-target="#stack">
-
-          <span class="item-name">Technical Taxonomy &amp; Skills</span>
-
-          <span class="item-shortcut">Jump</span>
-
-        </div>
-
-        <div class="palette-item" data-action="nav" data-target="#credentials">
-
-          <span class="item-name">AWS, Azure &amp; Databricks Credentials</span>
-
-          <span class="item-shortcut">Jump</span>
-
-        </div>
-
-
-
-        <div class="palette-group-title">QUICK ACTIONS</div>
-
-        <div class="palette-item" data-action="download" data-url="assets/Omar_Abdelhamid_Resume.pdf">
-
-          <span class="item-name">Download Official Resume (PDF)</span>
-
-          <span class="item-shortcut">Download</span>
-
-        </div>
-
-        <div class="palette-item" data-action="copy" data-val="omarabdelhamid347@gmail.com">
-
-          <span class="item-name">Copy Email to Clipboard</span>
-
-          <span class="item-shortcut">Copy</span>
-
-        </div>
-
-        <div class="palette-item" data-action="external" data-url="https://github.com/OmarAbdelhamidAly">
-
-          <span class="item-name">Open GitHub Profile (26+ Repos)</span>
-
-          <span class="item-shortcut">Open</span>
-
-        </div>
-
-        <div class="palette-item" data-action="external" data-url="https://www.linkedin.com/in/omar-abdelhamid-ai/">
-
-          <span class="item-name">Open LinkedIn Profile</span>
-
-          <span class="item-shortcut">Open</span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-
-  
-  <!-- ==================== ARCHITECTURE DEEP-DIVE MODAL ==================== -->
-  <div class="arch-modal-backdrop" id="archModalBackdrop">
-    <div class="arch-modal-card">
-      <div class="arch-modal-header">
-        <div class="arch-modal-title-group">
-          <span class="arch-modal-badge" id="archModalDomain">Enterprise Multi-Agent Architecture</span>
-          <h3 class="arch-modal-heading" id="archModalTitle">Schoolify AI Architecture Topology</h3>
-        </div>
-        <button class="arch-modal-close" id="closeArchModalBtn" title="Close (Esc)">&times;</button>
-      </div>
-
-      <div class="arch-modal-body" id="archModalBody">
-        <!-- Content will be injected dynamically by app.js -->
-      </div>
-
-      <div class="arch-modal-footer">
-        <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener" class="btn-primary-action" id="archRepoLink">
-          <span>Inspect Full Repository &rarr;</span>
-        </a>
-        <button class="btn-secondary-action" id="closeArchModalFooterBtn">Close Inspector</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BIBTEX CITATION MODAL ==================== -->
-  <div class="bibtex-modal-backdrop" id="bibtexModalBackdrop">
-    <div class="bibtex-modal-card">
-      <div class="bibtex-modal-header">
-        <div class="bibtex-title-group">
-          <span class="bibtex-badge">RESEARCH CITATION</span>
-          <h4 class="bibtex-heading" id="bibtexModalHeading">Reduction Ladder &amp; Inv-GRPO</h4>
-        </div>
-        <button class="bibtex-close" id="closeBibtexBtn" title="Close">&times;</button>
-      </div>
-      <div class="bibtex-code-wrap">
-        <pre class="bibtex-code" id="bibtexCodeBlock"></pre>
-      </div>
-      <div class="bibtex-actions">
-        <button class="btn-primary-action" id="copyBibtexActionBtn">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span id="copyBibtexBtnText">Copy BibTeX Entry</span>
-        </button>
-        <button class="btn-secondary-action" id="closeBibtexActionBtn">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FLOATING STATUS PILL ==================== -->
-  <aside class="floating-status-pill" id="floatingStatusPill" aria-label="Quick Actions">
-    <div class="status-beacon-wrap">
-      <span class="pulse-beacon green"></span>
-      <span class="status-text">Available for Senior AI Roles</span>
-    </div>
-    <div class="pill-actions">
-      <a href="assets/Omar_Abdelhamid_Resume.pdf" download="Omar_Abdelhamid_AI_Resume.pdf" class="pill-btn" title="Download Resume PDF">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        <span>CV</span>
-      </a>
-      <button class="pill-btn" id="pillCmdBtn" title="Open Command Palette (Ctrl+K)">
-        <kbd>Ctrl+K</kbd>
-      </button>
-    </div>
-  </aside>
-
-  <!-- Toast Notification -->
-
-  <div class="toast-bar" id="toastBar">Copied to clipboard</div>
-
-
-
-  <!-- Footer -->
-
   <footer class="site-footer">
-
     <div class="container footer-content">
-
-      <div class="footer-copy">
-
-        &copy; 2026 Omar Abdelhamid Aly &mdash; Built with Zero-Bloat Vanilla Architecture.
-
-      </div>
-
+      <div>&copy; 2026 Omar Abdelhamid Aly</div>
       <div class="footer-nav">
-
         <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener">GitHub</a>
-
         <a href="https://www.linkedin.com/in/omar-abdelhamid-ai/" target="_blank" rel="noopener">LinkedIn</a>
-
         <a href="mailto:omarabdelhamid347@gmail.com">Email</a>
-
       </div>
-
     </div>
-
   </footer>
 
+  <!-- ==================== NATIVE TOP-LAYER DIALOGS ==================== -->
 
+  <dialog class="native-modal palette-dialog" id="paletteDialog" closedby="any" aria-label="Command Palette">
+    <div class="palette-input-wrap">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="paletteInput" placeholder="Jump to section or action..." autocomplete="off">
+      <button type="button" class="palette-esc" id="closePaletteKey">ESC</button>
+    </div>
+
+    <div class="palette-results" id="paletteResults">
+      <div class="palette-group-title">NAVIGATION</div>
+      <div class="palette-item" data-action="nav" data-target="#systems">
+        <span class="item-name">Production Systems &amp; Repositories</span>
+        <span class="item-shortcut">Jump</span>
+      </div>
+      <div class="palette-item" data-action="nav" data-target="#playground">
+        <span class="item-name">Architecture &amp; Decision Records</span>
+        <span class="item-shortcut">Jump</span>
+      </div>
+      <div class="palette-item" data-action="nav" data-target="#research">
+        <span class="item-name">Applied Research &amp; Manuscripts</span>
+        <span class="item-shortcut">Jump</span>
+      </div>
+      <div class="palette-item" data-action="nav" data-target="#experience">
+        <span class="item-name">Experience &amp; Education</span>
+        <span class="item-shortcut">Jump</span>
+      </div>
+      <div class="palette-item" data-action="nav" data-target="#stack">
+        <span class="item-name">Technical Stack</span>
+        <span class="item-shortcut">Jump</span>
+      </div>
+      <div class="palette-item" data-action="nav" data-target="#credentials">
+        <span class="item-name">AWS, Azure &amp; Databricks Credentials</span>
+        <span class="item-shortcut">Jump</span>
+      </div>
+
+      <div class="palette-group-title">QUICK ACTIONS</div>
+      <div class="palette-item" data-action="download" data-url="assets/Omar_Abdelhamid_Resume.pdf">
+        <span class="item-name">Download Official Resume (PDF)</span>
+        <span class="item-shortcut">Download</span>
+      </div>
+      <div class="palette-item" data-action="copy" data-val="omarabdelhamid347@gmail.com">
+        <span class="item-name">Copy Email to Clipboard</span>
+        <span class="item-shortcut">Copy</span>
+      </div>
+      <div class="palette-item" data-action="external" data-url="https://github.com/OmarAbdelhamidAly">
+        <span class="item-name">Open GitHub Profile</span>
+        <span class="item-shortcut">Open</span>
+      </div>
+      <div class="palette-item" data-action="external" data-url="https://www.linkedin.com/in/omar-abdelhamid-ai/">
+        <span class="item-name">Open LinkedIn Profile</span>
+        <span class="item-shortcut">Open</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="native-modal" id="archDialog" closedby="any" aria-labelledby="archModalTitle">
+    <div class="modal-header">
+      <div>
+        <div class="modal-kicker" id="archModalDomain">Enterprise Multi-Agent Architecture</div>
+        <h3 class="modal-title" id="archModalTitle">Architecture Topology</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeArchModalBtn" aria-label="Close modal">&times;</button>
+    </div>
+
+    <div class="modal-body" id="archModalBody"></div>
+
+    <div class="modal-footer">
+      <a href="https://github.com/OmarAbdelhamidAly" target="_blank" rel="noopener" class="btn-primary-action" id="archRepoLink">
+        Inspect Repository &#8599;
+      </a>
+      <button type="button" class="btn-secondary-action" id="closeArchModalFooterBtn">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="native-modal" id="bibtexDialog" closedby="any" aria-labelledby="bibtexModalHeading">
+    <div class="modal-header">
+      <div>
+        <div class="modal-kicker">BIBTEX CITATION</div>
+        <h3 class="modal-title" id="bibtexModalHeading">Citation</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeBibtexBtn" aria-label="Close modal">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <pre class="bibtex-code" id="bibtexCodeBlock"></pre>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-primary-action" id="copyBibtexActionBtn">
+        <span id="copyBibtexBtnText">Copy BibTeX Entry</span>
+      </button>
+      <button type="button" class="btn-secondary-action" id="closeBibtexActionBtn">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite">Copied to clipboard</div>
 
   <script src="app.js"></script>
-
 </body>
-
 </html>
-

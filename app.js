@@ -1,92 +1,12 @@
 /**
- * OMAR ABDELHAMID — PORTFOLIO ENGINE (v2.8)
- * Architecture: Zero-Bloat Vanilla JavaScript & High-Performance Micro-Interactions
- *
- * Core Features:
- * 1. Raycast-grade Command Palette (Ctrl+K / Cmd+K)
- * 2. Sliding Filter Track with Spring Physics & Instant Live Search
- * 3. Interactive Systems Laboratory & Terminal Inference Simulator
- * 4. Architecture Deep-Dive Modal (Visual Flowcharts & Latency Breakdown)
- * 5. BibTeX Research Citation Engine
- * 6. Dynamic Card Spotlight Cursor Follower (Linear / Raycast effect)
- * 7. Animated Telemetry Metric Counters
- * 8. Minimalist Ambient Constellation Canvas
+ * OMAR ABDELHAMID — PORTFOLIO ENGINE
+ * Clean, zero-bloat vanilla JavaScript driving native <dialog> modals,
+ * system filtering, architecture decision records, BibTeX citations, and scrollspy.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-
   // ==========================================
-  // 1. MINIMALIST AMBIENT CANVAS
-  // ==========================================
-  const canvas = document.getElementById('neuralCanvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    let particles = [];
-    const count = Math.min(Math.floor((width * height) / 32000), 45);
-    const maxDist = 110;
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.35;
-        this.vy = (Math.random() - 0.5) * 0.35;
-        this.radius = Math.random() * 1.2 + 0.6;
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < count; i++) {
-      particles.push(new Particle());
-    }
-
-    function renderCanvas() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.12;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-            ctx.lineWidth = 0.65;
-            ctx.stroke();
-          }
-        }
-      }
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(renderCanvas);
-    }
-    renderCanvas();
-  }
-
-  // ==========================================
-  // 2. TOAST NOTIFICATION ENGINE
+  // 1. TOAST NOTIFICATION ENGINE
   // ==========================================
   const toastBar = document.getElementById('toastBar');
   let toastTimer = null;
@@ -96,13 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
     toastBar.textContent = message;
     toastBar.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastBar.classList.remove('show');
-    }, 2400);
+    toastTimer = setTimeout(() => toastBar.classList.remove('show'), 2200);
   }
 
   // ==========================================
-  // 3. CLIPBOARD COPY TRIGGERS
+  // 2. CLIPBOARD TRIGGERS
   // ==========================================
   const quickEmailBtn = document.getElementById('copyEmailQuickBtn');
   if (quickEmailBtn) {
@@ -111,9 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
       navigator.clipboard.writeText(email).then(() => {
         showToast('Email copied to clipboard');
         const span = quickEmailBtn.querySelector('span');
-        const originalText = span.textContent;
-        span.textContent = 'Copied!';
-        setTimeout(() => { span.textContent = originalText; }, 2000);
+        if (!span) return;
+        const orig = span.textContent;
+        span.textContent = 'Copied';
+        setTimeout(() => { span.textContent = orig; }, 1800);
       });
     });
   }
@@ -123,81 +42,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const val = btn.getAttribute('data-copy') || 'omarabdelhamid347@gmail.com';
       navigator.clipboard.writeText(val).then(() => {
         showToast('Email copied to clipboard');
-        const original = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = original; }, 2000);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
       });
     });
   });
 
   // ==========================================
-  // 4. SPOTLIGHT CURSOR GLOW (LINEAR / RAYCAST EFFECT)
+  // 3. SYSTEMS FILTERING & INSTANT SEARCH
   // ==========================================
-  const spotlightCards = document.querySelectorAll('.system-card, .research-entry, .terminal-shell, .stack-box, .math-card, .benchmark-table-card');
-  spotlightCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
-  });
-
-  // ==========================================
-  // 5. ANIMATED METRIC COUNTERS
-  // ==========================================
-  const counters = document.querySelectorAll('.counter');
-  let hasAnimatedCounters = false;
-
-  function animateCounters() {
-    if (hasAnimatedCounters) return;
-    hasAnimatedCounters = true;
-
-    counters.forEach(counter => {
-      const target = parseFloat(counter.getAttribute('data-target') || '0');
-      const duration = 1400;
-      const startTime = performance.now();
-
-      function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        // Easing: easeOutExpo
-        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-        const currentVal = Math.floor(ease * target);
-
-        counter.textContent = currentVal;
-
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          counter.textContent = target;
-        }
-      }
-      requestAnimationFrame(update);
-    });
-  }
-
-  const indicatorsRow = document.querySelector('.indicators-row');
-  if (indicatorsRow) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounters();
-          observer.disconnect();
-        }
-      });
-    }, { threshold: 0.3 });
-    observer.observe(indicatorsRow);
-  }
-
-  // ==========================================
-  // 6. SLIDING FILTER TRACK & INSTANT LIVE SEARCH
-  // ==========================================
-  const filterTrack = document.getElementById('filterTrack');
-  const filterHighlight = document.getElementById('filterHighlight');
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const systemCards = document.querySelectorAll('.system-card');
+  const systemRows = document.querySelectorAll('#cardsGrid .system-row');
   const systemSearchInput = document.getElementById('systemSearchInput');
   const clearSystemSearch = document.getElementById('clearSystemSearch');
   const visibleCountBadge = document.getElementById('visibleCount');
@@ -209,53 +65,27 @@ document.addEventListener('DOMContentLoaded', () => {
     let count = 0;
     const query = currentSearchQuery.trim().toLowerCase();
 
-    systemCards.forEach(card => {
-      const categories = (card.getAttribute('data-category') || '').split(' ');
-      const text = card.textContent.toLowerCase();
-
-      const matchesCategory = (currentCategory === 'all' || categories.includes(currentCategory));
-      const matchesSearch = (!query || text.includes(query));
+    systemRows.forEach(row => {
+      const categories = (row.getAttribute('data-category') || '').split(' ');
+      const text = row.textContent.toLowerCase();
+      const matchesCategory = currentCategory === 'all' || categories.includes(currentCategory);
+      const matchesSearch = !query || text.includes(query);
 
       if (matchesCategory && matchesSearch) {
-        card.style.display = 'flex';
+        row.style.display = 'grid';
         count++;
       } else {
-        card.style.display = 'none';
+        row.style.display = 'none';
       }
     });
 
-    if (visibleCountBadge) {
-      visibleCountBadge.textContent = count;
-    }
+    if (visibleCountBadge) visibleCountBadge.textContent = count;
   }
-
-  function updateHighlight(targetBtn) {
-    if (!filterHighlight || !targetBtn) return;
-    const trackRect = filterTrack.getBoundingClientRect();
-    const btnRect = targetBtn.getBoundingClientRect();
-    const leftOffset = btnRect.left - trackRect.left;
-
-    filterHighlight.style.width = `${btnRect.width}px`;
-    filterHighlight.style.transform = `translateX(${leftOffset - 4}px)`;
-    filterHighlight.style.opacity = '1';
-  }
-
-  const activeBtn = document.querySelector('.filter-btn.active');
-  if (activeBtn) {
-    setTimeout(() => updateHighlight(activeBtn), 80);
-  }
-
-  window.addEventListener('resize', () => {
-    const curActive = document.querySelector('.filter-btn.active');
-    if (curActive) updateHighlight(curActive);
-  });
 
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       filterButtons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      updateHighlight(btn);
-
       currentCategory = btn.getAttribute('data-filter') || 'all';
       applyFilters();
     });
@@ -273,155 +103,243 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (clearSystemSearch) {
     clearSystemSearch.addEventListener('click', () => {
-      if (systemSearchInput) {
-        systemSearchInput.value = '';
-        currentSearchQuery = '';
-        clearSystemSearch.style.display = 'none';
-        applyFilters();
-        systemSearchInput.focus();
-      }
+      if (!systemSearchInput) return;
+      systemSearchInput.value = '';
+      currentSearchQuery = '';
+      clearSystemSearch.style.display = 'none';
+      applyFilters();
+      systemSearchInput.focus();
     });
   }
 
   // ==========================================
-  // 7. INTERACTIVE SYSTEMS LABORATORY (TERMINAL SIMULATOR)
+  // 4. SHARED ARCHITECTURE SPECIFICATIONS & ADRs
   // ==========================================
-  const simTabs = document.querySelectorAll('.sim-tab');
-  const simPromptDisplay = document.getElementById('simPromptDisplay');
-  const runSimBtn = document.getElementById('runSimBtn');
-  const terminalStream = document.getElementById('terminalStream');
-  const simStateBadge = document.getElementById('simStateBadge');
-  const simTimeMetric = document.getElementById('simTimeMetric');
-  const simCacheMetric = document.getElementById('simCacheMetric');
-  const simGuardMetric = document.getElementById('simGuardMetric');
-  const simTpsMetric = document.getElementById('simTpsMetric');
-
-  const simulationPresets = {
+  const architecturesData = {
     schoolify: {
-      prompt: '"Calculate Navier-Stokes pressure Poisson gradient and output LaTeX derivation + Python solver"',
+      domain: 'Enterprise Multi-Agent Architecture',
+      title: 'Schoolify AI — Production Multi-Agent & RAG Ecosystem',
+      subtitle: 'FastAPI AI Gateway · LangGraph Master Router · 5 Domain-Isolated PostgreSQL DBs',
+      repo: 'https://github.com/OmarAbdelhamidAly',
       steps: [
-        { ts: '1.2ms', scope: 'GATEWAY', text: 'Token-bucket auth passed for user session. Microservice cluster: Healthy.', cls: 'info' },
-        { ts: '5.8ms', scope: 'CACHE', text: 'Semantic Cache miss (cosine similarity: 0.76 < 0.94 threshold). Forwarding to LangGraph router.', cls: 'dim' },
-        { ts: '14.2ms', scope: 'ROUTER', text: 'LangGraph intent classification: Multi-discipline query -> High STEM + AST Code requirements.', cls: 'highlight' },
-        { ts: '22.0ms', scope: 'NODES', text: 'Dispatched in parallel: [STEM/LaTeX Specialist Node] and [AST Code Validator Node].', cls: 'info' },
-        { ts: '36.5ms', scope: 'QDRANT', text: 'Hybrid search executed: Qdrant Dense HNSW (cosine: 0.89) + BM25 lexical fusion (RRF score: 0.92). Retrieved 5 context chunks.', cls: 'info' },
-        { ts: '44.8ms', scope: 'GUARDRAIL', text: 'NeMo Guardrails verification: Attribution confidence 0.98. Factual grounding: PASS (Zero-Hallucination).', cls: 'success' },
-        { ts: '58.4ms', scope: 'vLLM', text: 'PagedAttention active. Continuous batching stream: 146.2 tokens/sec. Derivation + code generated successfully.', cls: 'success' }
+        { num: '01', title: 'FastAPI Gateway & Token-Bucket Rate Limiter', desc: 'Handles JWT validation and per-tenant concurrency quotas under 1.8ms p95 overhead.' },
+        { num: '02', title: 'LangGraph Pedagogical Master Router', desc: 'Stateful DAG decomposes queries and dispatches specialist STEM/LaTeX, AST Code Validation, and Socratic Tutoring nodes.' },
+        { num: '03', title: 'Hybrid Retrieval Layer (Qdrant + BM25)', desc: 'Dense Qdrant HNSW search fused with BM25 via Reciprocal Rank Fusion (RRF), fronted by Redis semantic caching.' },
+        { num: '04', title: 'NeMo Guardrails Verification Node', desc: 'Validates factual grounding against retrieved curriculum spans before streaming synthesis via vLLM.' }
       ],
-      metrics: { time: '58.4 ms', cache: 'MISS (0.76)', guard: 'PASS (0.98)', tps: '146 tok/s' }
+      metrics: [
+        { val: '1.8ms', desc: 'p95 Gateway Auth' },
+        { val: '26ms', desc: 'Hybrid Retrieval + RRF' },
+        { val: '5 DBs', desc: 'Isolated PostgreSQL' }
+      ],
+      tradeoffs: [
+        { label: 'Qdrant vs. pgvector', text: 'Selected Qdrant for isolated HNSW payload filtering at scale without contending with transactional PostgreSQL writes.' },
+        { label: 'LangGraph vs. Linear Chains', text: 'Cyclical graph state enables iterative self-healing loops and persistent human-in-the-loop checkpoints.' }
+      ]
     },
-    rag: {
-      prompt: '"Retrieve exact international trade tariff exception clauses in section 4.2 of treaty agreement"',
+    'care-rag': {
+      domain: 'Selective RAG & Conformal Prediction',
+      title: 'CARE-RAG — Adaptive Retrieval & Conformal Abstention for SLMs',
+      subtitle: 'Qwen2.5-3B-Instruct (4-bit) · Evaluated across 1,400 PopQA, RGB & HotpotQA-GRAB Queries',
+      repo: 'https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models',
       steps: [
-        { ts: '0.8ms', scope: 'QUERY-PROC', text: 'Applied pre-retrieval HyDE expansion and entity normalization.', cls: 'info' },
-        { ts: '8.4ms', scope: 'DENSE-VECTOR', text: 'Vector search in Qdrant (HNSW index, 1536-dim) returned top-30 candidates.', cls: 'info' },
-        { ts: '12.1ms', scope: 'BM25-SPARSE', text: 'BM25 keyword search retrieved exact matching clauses with BM25 score: 18.4.', cls: 'info' },
-        { ts: '19.5ms', scope: 'RRF-FUSION', text: 'Reciprocal Rank Fusion (k=60) blended dense and sparse ranks into candidate set.', cls: 'highlight' },
-        { ts: '28.0ms', scope: 'CROSS-ENCODER', text: 'bge-reranker-large scored top-30 candidates down to top-5 highest-relevance passages.', cls: 'info' },
-        { ts: '33.2ms', scope: 'CACHE', text: 'Cached grounded context in Redis with TTL=3600s.', cls: 'dim' },
-        { ts: '41.0ms', scope: 'SYNTHESIS', text: 'Verified context injected into LLM prompt with exact line-number citations.', cls: 'success' }
+        { num: '01', title: 'Prefix-Entropy Complexity Router (C0 / C1 / C2)', desc: 'Routes parametric queries directly to the 4-bit SLM, bypassing unnecessary retrieval to save latency and token budget.' },
+        { num: '02', title: 'Monotonic Evidence Gain Gate', desc: 'Checks Delta S_entail across hops to prevent noisy multi-hop escalation from triggering iterative abstention collapse.' },
+        { num: '03', title: '15ms DeBERTa-NLI Conflict & Support Matrix', desc: 'Scores Parametric vs. Contextual belief states to catch planted misleading entities before generation.' },
+        { num: '04', title: 'Conformal Risk Calibration Gate (⊥)', desc: 'Applies finite-sample calibrated thresholds (tau_hat) to output either citation-backed answers or calibrated abstention (⊥).' }
       ],
-      metrics: { time: '41.0 ms', cache: 'STORED', guard: 'VERIFIED', tps: '158 tok/s' }
+      metrics: [
+        { val: '85.3%', desc: 'PopQA EM (90.7% Cov.)' },
+        { val: '2.7x EM', desc: 'HotpotQA-GRAB vs. SABER' },
+        { val: '+26.0%', desc: 'CAR Gain (NLI Ablation)' }
+      ],
+      tradeoffs: [
+        { label: '15ms NLI Verifier vs. Multi-Trace Sampling', text: 'Replaces expensive beam-search reflection and multi-trace sampling with deterministic NLI conflict checks on edge VRAM budgets.' },
+        { label: 'Conformal Calibration vs. Fixed Cutoff', text: 'Provides distribution-free finite-sample hallucination bounds rather than brittle hardcoded thresholds.' }
+      ]
     },
-    invgrpo: {
-      prompt: '"Test code SLM on semantics-preserving AST perturbation: variable renaming & loop inversion"',
+    'inv-grpo': {
+      domain: 'Applied AI Research (Orange Innovation Egypt)',
+      title: 'Reduction Ladder & Inv-GRPO — Resolving Code SLM Shortcut Mimicry',
+      subtitle: '6-Tier AST Perturbation Suite (664 Tasks) · Qwen2.5-Coder (1.5B/7B) under <=8GB VRAM',
+      repo: 'https://github.com/OmarAbdelhamidAly/diagnosing-resolving-code-slm-mimicry',
       steps: [
-        { ts: '2.0ms', scope: 'AST-MUTATOR', text: 'Generated 6-tier Reduction Ladder AST perturbation level l=3 over HumanEval-64.', cls: 'info' },
-        { ts: '11.5ms', scope: 'BASELINE-SLM', text: 'Standard SFT+DPO model evaluated: Memorized template broken. Collapse bound: l*=1 (FAILED).', cls: 'highlight' },
-        { ts: '18.2ms', scope: 'INV-GRPO', text: 'Inv-GRPO policy rollouts executed under cross-perturbation invariance constraint.', cls: 'info' },
-        { ts: '25.6ms', scope: 'CONSISTENCY', text: 'R_cons reward computed: 0.992 semantic consistency between mutated AST and original code.', cls: 'success' },
-        { ts: '31.0ms', scope: 'EVALUATION', text: 'Invariance confirmed: Model maintains algorithmic reasoning across deep perturbations (Delta l* >= 2).', cls: 'success' },
-        { ts: '32.1ms', scope: 'LATENCY', text: 'Inference latency penalty: 0.00ms. Standard checkpoint inference weights deployed.', cls: 'success' }
+        { num: '01', title: 'Reduction Ladder Diagnostic Suite', desc: '6-tier semantics-preserving AST mutation suite across 664 HumanEval and EvoEval tasks exposing surface memorization.' },
+        { num: '02', title: 'Invariance-Regularized Policy Optimization (Inv-GRPO)', desc: 'Pairs cross-perturbation RLVR rollouts with semantic consistency rewards (R_cons) to enforce algorithmic reasoning.' },
+        { num: '03', title: 'Constrained <=8GB Edge VRAM Benchmarking', desc: 'Benchmarked alongside Contrastive SFT, AST-RL, and Step-RLVR tracking token efficiency and overthinking tax.' },
+        { num: '04', title: 'Zero Runtime Latency Penalty', desc: 'Invariance constraints remain strictly in post-training optimization; deployed weights execute with 0.0ms runtime overhead.' }
       ],
-      metrics: { time: '32.1 ms', cache: 'N/A', guard: 'INVARIANT', tps: '0ms penalty' }
+      metrics: [
+        { val: '0.0ms', desc: 'Inference Latency Penalty' },
+        { val: '664', desc: 'Evaluated Code Tasks' },
+        { val: 'Delta l*>=2', desc: 'Collapse Bound Shift' }
+      ],
+      tradeoffs: [
+        { label: 'Inv-GRPO vs. Standard SFT / DPO', text: 'Standard SFT/DPO memorizes variable names and structural templates; Inv-GRPO preserves correctness across invariant AST rewrites.' }
+      ]
     },
-    carerag: {
-      prompt: '"Who directed the sequel to the 2024 film cited in planted conflicting evidence chunk #2?"',
+    'arabic-llm': {
+      domain: 'LLM Post-Training & High-Throughput Serving',
+      title: 'Arabic Mental Health LLM — Distributed Alignment & Serving',
+      subtitle: 'Kubeflow (KFP v2) + Unsloth NF4 + MLflow · NVIDIA Triton + vLLM on Kubernetes (KServe)',
+      repo: 'https://github.com/OmarAbdelhamidAly/arabic-peft-align-rag-tts',
       steps: [
-        { ts: '1.4ms', scope: 'COMPLEXITY-ROUTER', text: 'Prefix entropy exceeded parametric threshold (H > tau_p). Routed query to C2 Multi-Hop Retrieval.', cls: 'info' },
-        { ts: '12.0ms', scope: 'HOP-1-RETRIEVE', text: 'Retrieved top-5 passages via Hybrid Dense+BM25. Extracted candidate entity chain; NLI entailment: 0.42.', cls: 'info' },
-        { ts: '19.8ms', scope: 'MONO-GAIN-GATE', text: 'Hop-2 escalation yielded Delta S_entail = -0.09 (Contradiction detected on planted decoy entity).', cls: 'highlight' },
-        { ts: '34.5ms', scope: 'DEBERTA-NLI', text: 'NLI conflict verifier flagged cross-passage contradiction score 0.89 > conformal threshold tau_hat.', cls: 'highlight' },
-        { ts: '36.1ms', scope: 'CONFORMAL-ABSTAIN', text: 'Anti-collapse lock engaged. Prevented false entity echo and emitted verified abstention symbol (⊥).', cls: 'success' }
+        { num: '01', title: 'Headless Kubeflow (KFP v2) Orchestration', desc: 'Automated DAG driving dataset validation, Papermill notebook runs, and MLflow experiment lineage.' },
+        { num: '02', title: '6-Way Alignment Benchmark (Qwen2.5-3B NF4)', desc: 'Evaluated DPO, IPO, SimPO, RLOO, KTO, and ORPO via MLflow reward-margin logging; auto-merged SimPO in BFloat16.' },
+        { num: '03', title: 'NVIDIA Triton + vLLM Inference Backend', desc: 'PagedAttention and Continuous Batching deployed on Kubernetes (KServe) maximizing GPU saturation.' },
+        { num: '04', title: 'Dual-Protocol FastAPI + gRPC Proxy', desc: 'Routes concurrent streaming requests with sub-40ms p95 API latency under production load.' }
       ],
-      metrics: { time: '36.1 ms', cache: 'BYPASSED', guard: 'ABSTAIN (⊥)', tps: '0% echo risk' }
+      metrics: [
+        { val: '<38ms', desc: 'p95 API Latency' },
+        { val: '185 tok/s', desc: 'Throughput / GPU' },
+        { val: '-74%', desc: 'VRAM via 4-bit NF4' }
+      ],
+      tradeoffs: [
+        { label: 'SimPO vs. Reference-Model DPO', text: 'Eliminating the frozen reference forward pass reduced training memory by ~30% while delivering cleaner preference margins.' }
+      ]
+    },
+    'researcher-room': {
+      domain: 'Cloud-Native Distributed Systems',
+      title: 'Researcher Room — Collaborative Knowledge Platform on AWS EKS',
+      subtitle: 'Terraform IaC · Amazon EKS · Celery/Redis · pgvector · WebSockets',
+      repo: 'https://github.com/OmarAbdelhamidAly/Researcher-Room',
+      steps: [
+        { num: '01', title: 'Terraform IaC Provisioning on Amazon EKS', desc: 'Multi-AZ VPC, EKS worker nodegroups, RDS PostgreSQL with pgvector, and least-privilege IAM roles.' },
+        { num: '02', title: 'Decoupled Asynchronous Ingestion (Celery + Redis)', desc: 'Offloads heavy PDF parsing and 600–800 token sliding-window chunking to isolated worker pods.' },
+        { num: '03', title: 'Real-Time WebSockets & 3D Knowledge Graphs', desc: 'Bi-directional ConnectionManager syncs collaborative annotations under 50ms alongside Three.js entity graphs.' }
+      ],
+      metrics: [
+        { val: '<50ms', desc: 'WebSocket Sync Latency' },
+        { val: '8 Nodes', desc: 'Isolated Worker Pods' },
+        { val: 'ACID', desc: 'Unified pgvector Store' }
+      ],
+      tradeoffs: [
+        { label: 'pgvector inside RDS vs. Separate Vector Store', text: 'Unified transactional relational metadata and dense embeddings under ACID transactions without dual-write drift.' }
+      ]
+    },
+    openq: {
+      domain: 'Federated Agentic Intelligence',
+      title: 'OpenQ — Autonomous Enterprise Platform (GraphRAG + EKS)',
+      subtitle: 'LangGraph + Neo4j FastRP + Qdrant + AsyncRedisSaver HITL',
+      repo: 'https://github.com/OmarAbdelhamidAly/OpenQ-Federated-Agentic-Intelligence-Platform',
+      steps: [
+        { num: '01', title: 'Autonomous Multi-Agent State Machine', desc: 'LangGraph workflow orchestrating 8 heterogeneous modalities with 3-retry SQL auto-correction.' },
+        { num: '02', title: 'Hybrid GraphRAG Backend (Neo4j + Qdrant)', desc: 'Combines Neo4j FastRP structural graph embeddings with Qdrant dense semantic retrieval across 8 Celery workers.' },
+        { num: '03', title: 'Stateful HITL Checkpoints (AsyncRedisSaver)', desc: 'Persists execution state in Redis for human verification prior to mutating enterprise records.' }
+      ],
+      metrics: [
+        { val: '8 Modalities', desc: 'Unified Query Surface' },
+        { val: '3 Retries', desc: 'SQL Auto-Correction' },
+        { val: 'EKS', desc: 'Aurora Serverless v2' }
+      ],
+      tradeoffs: [
+        { label: 'GraphRAG vs. Dense-Only Retrieval', text: 'Neo4j structural traversal resolves multi-hop schema and entity links that flat vector chunks routinely drop.' }
+      ]
+    },
+    'multilingual-rag': {
+      domain: 'Enterprise RAG & Multi-Agent Reflection',
+      title: 'Multilingual RAG Architecture with Multi-Agent Reflection',
+      subtitle: '5-Agent LangGraph · LLaMA-3.3-70B · FAISS HNSW + BM25 + Cross-Encoder',
+      repo: 'https://github.com/OmarAbdelhamidAly/multilingual-rag-system',
+      steps: [
+        { num: '01', title: 'Query Rewriter & Language Router', desc: 'Normalizes cross-lingual multi-turn queries before dispatching hybrid index lookups.' },
+        { num: '02', title: '5-Stage Hybrid Retrieval (FAISS HNSW + BM25)', desc: 'Fuses dense HNSW search with lexical BM25 and Redis semantic caching.' },
+        { num: '03', title: 'Cross-Encoder Reranking & Reflection Node', desc: 'Narrows top-30 candidates to top-5 passages and verifies factual grounding iteratively via LLaMA-3.3-70B.' }
+      ],
+      metrics: [
+        { val: '5 Agents', desc: 'LangGraph Topology' },
+        { val: '<15ms', desc: 'FAISS HNSW Lookup' },
+        { val: 'Top-5', desc: 'Cross-Encoder Precision' }
+      ],
+      tradeoffs: [
+        { label: 'Two-Stage Reranking vs. Single-Stage kNN', text: 'Cross-encoder filtering removes noisy borderline chunks before generation, cutting context tokens while raising grounding fidelity.' }
+      ]
     }
   };
 
-  let activeSim = 'schoolify';
-  let isRunningSim = false;
+  // ==========================================
+  // 5. INLINE ARCHITECTURE EXPLORER (#playground)
+  // ==========================================
+  const archTabs = document.querySelectorAll('.arch-tab');
+  const archExplorerPanel = document.getElementById('archExplorerPanel');
 
-  simTabs.forEach(tab => {
+  function renderExplorerPanel(key) {
+    if (!archExplorerPanel) return;
+    const data = architecturesData[key] || architecturesData.schoolify;
+
+    const stagesHtml = data.steps.map(s => `
+      <li class="stage-item">
+        <span class="stage-idx">${s.num}</span>
+        <div class="stage-text"><strong>${s.title}:</strong> ${s.desc}</div>
+      </li>
+    `).join('');
+
+    const metricsHtml = data.metrics.map(m => `
+      <div>
+        <div class="adr-metric-val">${m.val}</div>
+        <div class="adr-metric-desc">${m.desc}</div>
+      </div>
+    `).join('');
+
+    const adrHtml = data.tradeoffs.map(t => `
+      <p class="adr-decision"><strong>${t.label}:</strong> ${t.text}</p>
+    `).join('');
+
+    archExplorerPanel.innerHTML = `
+      <div class="arch-panel-head">
+        <div>
+          <h3 class="arch-panel-title">${data.title}</h3>
+          <div class="arch-panel-sub">${data.subtitle}</div>
+        </div>
+        <a href="${data.repo}" target="_blank" rel="noopener" class="action-text-link">Inspect Repository &#8599;</a>
+      </div>
+      <div class="arch-panel-grid">
+        <div>
+          <div class="adr-block-label">Execution Pipeline</div>
+          <ul class="stage-list">${stagesHtml}</ul>
+        </div>
+        <div class="adr-sidebar">
+          <div>
+            <div class="adr-block-label">Measured Telemetry</div>
+            <div class="adr-metric-row">${metricsHtml}</div>
+          </div>
+          <div>
+            <div class="adr-block-label">Architectural Decision Records</div>
+            ${adrHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  archTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      if (isRunningSim) return;
-      simTabs.forEach(t => t.classList.remove('active'));
+      archTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tab.classList.add('active');
-      activeSim = tab.getAttribute('data-sim') || 'schoolify';
-
-      const config = simulationPresets[activeSim];
-      if (config && simPromptDisplay) {
-        simPromptDisplay.textContent = config.prompt;
-      }
-      if (simStateBadge) {
-        simStateBadge.textContent = 'READY';
-        simStateBadge.className = 't-val ready';
-      }
-      if (terminalStream) {
-        terminalStream.innerHTML = `
-          <div class="log-line info"><span class="log-ts">[0.00ms]</span> <span class="log-scope">[ACTIVE-PRESET]</span> Switched to ${activeSim.toUpperCase()} test suite.</div>
-          <div class="log-line dim"><span class="log-ts">[0.10ms]</span> Press "Run Simulation" to execute live state machine routing and stream telemetry logs.</div>
-        `;
-      }
+      tab.setAttribute('aria-selected', 'true');
+      renderExplorerPanel(tab.getAttribute('data-arch-tab') || 'schoolify');
     });
   });
 
-  if (runSimBtn) {
-    runSimBtn.addEventListener('click', () => {
-      if (isRunningSim) return;
-      isRunningSim = true;
-      runSimBtn.disabled = true;
+  renderExplorerPanel('schoolify');
 
-      const preset = simulationPresets[activeSim];
-      if (!preset || !terminalStream) return;
-
-      terminalStream.innerHTML = `<div class="log-line highlight"><span class="log-ts">[0.00ms]</span> <span class="log-scope">[EXECUTION-START]</span> Dispatched query payload into cluster...</div>`;
-      if (simStateBadge) {
-        simStateBadge.textContent = 'RUNNING';
-        simStateBadge.className = 't-val running';
-      }
-
-      let stepIdx = 0;
-      const interval = setInterval(() => {
-        if (stepIdx < preset.steps.length) {
-          const s = preset.steps[stepIdx];
-          const div = document.createElement('div');
-          div.className = `log-line ${s.cls}`;
-          div.innerHTML = `<span class="log-ts">[${s.ts}]</span> <span class="log-scope">[${s.scope}]</span> ${s.text}`;
-          terminalStream.appendChild(div);
-          terminalStream.scrollTop = terminalStream.scrollHeight;
-          stepIdx++;
-        } else {
-          clearInterval(interval);
-          isRunningSim = false;
-          runSimBtn.disabled = false;
-          if (simStateBadge) {
-            simStateBadge.textContent = 'COMPLETED';
-            simStateBadge.className = 't-val done';
-          }
-          if (simTimeMetric) simTimeMetric.textContent = preset.metrics.time;
-          if (simCacheMetric) simCacheMetric.textContent = preset.metrics.cache;
-          if (simGuardMetric) simGuardMetric.textContent = preset.metrics.guard;
-          if (simTpsMetric) simTpsMetric.textContent = preset.metrics.tps;
-          showToast('Simulation completed with 100% telemetry verification');
-        }
-      }, 260);
+  // ==========================================
+  // 6. NATIVE <DIALOG> HELPERS (LIGHT DISMISS FALLBACK)
+  // ==========================================
+  function bindLightDismiss(dialogEl) {
+    if (!dialogEl) return;
+    dialogEl.addEventListener('click', (e) => {
+      if (e.target === dialogEl) dialogEl.close();
     });
   }
 
   // ==========================================
-  // 8. ARCHITECTURE DEEP-DIVE MODAL ENGINE
+  // 7. ARCHITECTURE INSPECTOR DIALOG
   // ==========================================
-  const archModalBackdrop = document.getElementById('archModalBackdrop');
+  const archDialog = document.getElementById('archDialog');
   const closeArchModalBtn = document.getElementById('closeArchModalBtn');
   const closeArchModalFooterBtn = document.getElementById('closeArchModalFooterBtn');
   const archModalDomain = document.getElementById('archModalDomain');
@@ -429,231 +347,74 @@ document.addEventListener('DOMContentLoaded', () => {
   const archModalBody = document.getElementById('archModalBody');
   const archRepoLink = document.getElementById('archRepoLink');
 
-  const architecturesData = {
-    schoolify: {
-      domain: 'Enterprise Multi-Agent Architecture',
-      title: 'Schoolify AI — Production Multi-Agent & RAG Ecosystem',
-      repo: 'https://github.com/OmarAbdelhamidAly',
-      steps: [
-        { num: '01', title: 'FastAPI Gateway & Token-Bucket Rate Limiter', desc: 'Receives authenticated client requests, enforces tenant quotas, and handles JWT validation under 1.8ms.' },
-        { num: '02', title: 'LangGraph Pedagogical Master Router', desc: 'Stateful DAG router decomposes complex queries, delegating to specialized nodes: STEM/LaTeX, AST Code Validation, and Socratic Tutoring.' },
-        { num: '03', title: 'Hybrid Retrieval Layer (Qdrant + BM25)', desc: 'Dense vector HNSW search in Qdrant combined with BM25 lexical search via Reciprocal Rank Fusion (RRF), backed by Redis semantic caching.' },
-        { num: '04', title: 'NeMo Guardrails & Verification Node', desc: 'Performs self-reflection and factual consistency checks against retrieved curriculum context before response synthesis.' },
-        { num: '05', title: 'High-Throughput Model Serving (vLLM)', desc: 'Continuous batching and PagedAttention streaming low-latency tokens to mobile and web frontends.' }
-      ],
-      metrics: [
-        { val: '1.8ms', desc: 'p95 Gateway Auth Latency' },
-        { val: '26ms', desc: 'Hybrid Retrieval + RRF Time' },
-        { val: '5 DBs', desc: 'Domain-Isolated PostgreSQL Microservices' }
-      ],
-      tradeoffs: [
-        { label: 'Qdrant vs. pgvector', text: 'Selected Qdrant for isolated high-throughput HNSW clustering and granular payload filtering without straining transactional databases.' },
-        { label: 'LangGraph vs. Standard Chains', text: 'Cyclical graph state machine enables iterative self-healing loops, retry reflection, and stateful human-in-the-loop checkpoints.' }
-      ]
-    },
-    'researcher-room': {
-      domain: 'Cloud-Native Distributed Systems',
-      title: 'Researcher Room — Collaborative Knowledge Platform on AWS EKS',
-      repo: 'https://github.com/OmarAbdelhamidAly/Researcher-Room',
-      steps: [
-        { num: '01', title: 'Terraform IaC Provisioning on AWS EKS', desc: 'Production-ready infrastructure provisioning multi-AZ VPC, EKS worker nodegroups, RDS PostgreSQL with pgvector, and IAM least-privilege.' },
-        { num: '02', title: 'Decoupled Asynchronous Ingestion (Celery + Redis)', desc: 'Large-scale PDF document upload decoupled from API threads into 8 parallel Celery worker containers handling layout-aware text extraction.' },
-        { num: '03', title: 'Dense Semantic Vectorization (pgvector)', desc: 'Structural chunking with 600-800 token sliding windows indexed in pgvector for sub-second similarity matching.' },
-        { num: '04', title: 'Real-Time WebSockets Synchronization', desc: 'High-throughput ConnectionManager synchronizing collaborative document annotations, cursor coordinates, and updates under 42ms.' },
-        { num: '05', title: 'Interactive 3D Knowledge Graph (Three.js)', desc: 'Constructs dynamic visual subgraphs of interconnected citations and document entities rendered in WebGL.' }
-      ],
-      metrics: [
-        { val: '<42ms', desc: 'WebSocket Sync Latency' },
-        { val: '1,200', desc: 'PDF Pages Processed / Min' },
-        { val: '8 Nodes', desc: 'Fault-Isolated Celery Workers on EKS' }
-      ],
-      tradeoffs: [
-        { label: 'pgvector vs. Dedicated Vector DB', text: 'Utilized pgvector directly inside AWS RDS to unify transactional relational records and vector embeddings in a single ACID-compliant database.' },
-        { label: 'WebSockets vs. Long-Polling', text: 'Low-latency bi-directional WebSockets protocol eliminated polling overhead for real-time collaborative multi-user editing.' }
-      ]
-    },
-    openq: {
-      domain: 'Federated Agentic Intelligence',
-      title: 'OpenQ — Autonomous Enterprise Platform (GraphRAG + EKS)',
-      repo: 'https://github.com/OmarAbdelhamidAly/OpenQ-Federated-Agentic-Intelligence-Platform',
-      steps: [
-        { num: '01', title: 'Autonomous Multi-Agent State Machine', desc: 'LangGraph orchestration decomposing business queries into multi-step execution plans with automatic 3-retry SQL self-healing.' },
-        { num: '02', title: 'Hybrid GraphRAG Backend (Neo4j + Qdrant)', desc: 'Neo4j FastRP graph embeddings for structural entity traversal fused with Qdrant dense vector search.' },
-        { num: '03', title: 'Distributed Task Partitioning', desc: 'Asynchronous task queues partitioned across 8 Celery worker pods for parallel data modality processing.' },
-        { num: '04', title: 'Stateful HITL Checkpoints (AsyncRedisSaver)', desc: 'Human-in-the-loop validation checkpoints persisted in Redis for high-risk corporate database mutations.' }
-      ],
-      metrics: [
-        { val: '8 Pods', desc: 'Fault-Isolated Workers' },
-        { val: '3 Retries', desc: 'Self-Correcting SQL Healing Loop' },
-        { val: '99.9%', desc: 'Aurora Serverless Uptime' }
-      ],
-      tradeoffs: [
-        { label: 'GraphRAG vs. Pure Vector Search', text: 'Neo4j knowledge graphs capture multi-hop organizational relationships that pure dense embeddings consistently miss.' }
-      ]
-    },
-    'arabic-llm': {
-      domain: 'LLM Post-Training & Serving',
-      title: 'Arabic Mental Health LLM — Distributed Alignment & Serving',
-      repo: 'https://github.com/OmarAbdelhamidAly/arabic-peft-align-rag-tts',
-      steps: [
-        { num: '01', title: 'Automated Kubeflow (KFP v2) Pipeline', desc: 'End-to-end DAG orchestrating headless Papermill execution with MLflow model registry and lineage tracking.' },
-        { num: '02', title: 'Unsloth 4-bit Quantization & Fine-Tuning', desc: 'Fine-tuned Qwen2.5-3B on curated Arabic psychological corpora using BitsAndBytes NF4, reducing VRAM footprint by 74%.' },
-        { num: '03', title: '6-Way Post-Training Alignment Benchmark', desc: 'Benchmarked DPO, IPO, SimPO, RLOO, KTO, and ORPO; SimPO emerged as the winning policy and was auto-merged in BFloat16.' },
-        { num: '04', title: 'High-Throughput Serving (NVIDIA Triton + vLLM)', desc: 'PagedAttention and Continuous Batching deployed behind a dual-protocol FastAPI & gRPC proxy layer achieving sub-40ms p95 latency.' }
-      ],
-      metrics: [
-        { val: '<38ms', desc: 'p95 Serving Latency' },
-        { val: '185 tok/s', desc: 'Throughput per GPU' },
-        { val: '-74%', desc: 'VRAM Footprint with NF4' }
-      ],
-      tradeoffs: [
-        { label: 'SimPO vs. DPO', text: 'SimPO eliminates the reference model requirement during alignment, reducing training memory by 30% while achieving superior margin separation.' }
-      ]
-    },
-    'multilingual-rag': {
-      domain: 'Enterprise RAG & Multi-Agent Reflection',
-      title: 'Multilingual RAG Architecture with Multi-Agent Reflection',
-      repo: 'https://github.com/OmarAbdelhamidAly/multilingual-rag-system',
-      steps: [
-        { num: '01', title: 'Query Rewriter & Language Identification Node', desc: 'Resolves ambiguous multi-turn context and extracts semantic language filters.' },
-        { num: '02', title: '5-Stage Dense Retrieval Pipeline (FAISS HNSW)', desc: 'Fast HNSW vector search combined with BM25 sparse keyword search and Redis semantic caching.' },
-        { num: '03', title: 'Cross-Encoder Reranking Layer', desc: 'Reranks top-30 candidates down to top-5 high-signal passages using cross-encoder scoring.' },
-        { num: '04', title: 'LangGraph Multi-Agent Reflection Node', desc: 'LLaMA-3.3-70B iteratively verifies retrieved contexts, detecting and eliminating factual hallucinations.' }
-      ],
-      metrics: [
-        { val: '5 Agents', desc: 'Coordinated LangGraph Topology' },
-        { val: 'Sub-15ms', desc: 'FAISS HNSW Search Time' },
-        { val: '0%', desc: 'Grounded Hallucination Tolerance' }
-      ],
-      tradeoffs: [
-        { label: 'Cross-Encoder Reranking vs. Single-Stage', text: 'Two-stage retrieval drastically reduces LLM token consumption while boosting NDCG@5 by 24%.' }
-      ]
-    },
-    'inv-grpo': {
-      domain: 'Applied AI Research (Orange Innovation Labs)',
-      title: 'Reduction Ladder & Inv-GRPO — Resolving Code SLM Shortcut Mimicry',
-      repo: 'https://github.com/OmarAbdelhamidAly/diagnosing-resolving-code-slm-mimicry',
-      steps: [
-        { num: '01', title: 'Reduction Ladder Diagnostic Formulation', desc: '6-tier diagnostic suite evaluating collapse bounds across 664 coding tasks under semantics-preserving AST mutations.' },
-        { num: '02', title: 'Invariance-Regularized Policy Optimization (Inv-GRPO)', desc: 'Mathematical derivation pairing cross-perturbation rollouts with semantic consistency rewards (R_cons) to break shortcut mimicry.' },
-        { num: '03', title: 'Edge VRAM Constraint Optimization', desc: 'Benchmarked on Qwen2.5-Coder (1.5B and 7B) strictly under <=8GB edge GPU memory budgets.' },
-        { num: '04', title: 'Zero Latency Runtime Guarantee', desc: 'Invariance constraints are applied exclusively during RLVR post-training; deployed checkpoint executes with 0.0ms inference overhead.' }
-      ],
-      metrics: [
-        { val: '0.0ms', desc: 'Inference Latency Penalty' },
-        { val: '+8.9%', desc: 'EvoEval-Hard Performance Gain' },
-        { val: 'Delta l* >= 2', desc: 'Shift in Algorithmic Collapse Bound' }
-      ],
-      tradeoffs: [
-        { label: 'Inv-GRPO vs. Standard DPO/SFT', text: 'Standard SFT/DPO memorizes AST surface templates, collapsing when variable names are mutated; Inv-GRPO enforces true invariant algorithmic reasoning.' }
-      ]
-    },
-    'care-rag': {
-      domain: 'Selective RAG & Conformal Prediction',
-      title: 'CARE-RAG — Adaptive Retrieval & Conformal Abstention for SLMs',
-      repo: 'https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models',
-      steps: [
-        { num: '01', title: 'Prefix-Entropy Complexity Router (C0 / C1 / C2)', desc: 'Routes parametric queries directly to Qwen2.5-3B-Instruct (4-bit), skipping unnecessary retrieval to preserve latency and token budgets.' },
-        { num: '02', title: 'Monotonic Evidence Gain Gate', desc: 'Monitors multi-hop retrieval entailment Delta S_entail across hops, preventing iterative noise accumulation (iterative abstention collapse).' },
-        { num: '03', title: '15ms DeBERTa-NLI Conflict & Support Matrix', desc: 'Evaluates Parametric vs. Contextual belief cells to catch misleading decoy entities before generation.' },
-        { num: '04', title: 'Conformal Risk Calibration Gate (⊥)', desc: 'Applies finite-sample calibrated thresholds (tau_hat) to output either citation-backed answers or calibrated abstention (⊥).' }
-      ],
-      metrics: [
-        { val: '85.3%', desc: 'PopQA Exact Match (90.7% Cov.)' },
-        { val: '2.7x EM', desc: 'HotpotQA-GRAB vs. SABER-Lite' },
-        { val: '+26.0%', desc: 'CAR Gain from NLI Verifier' }
-      ],
-      tradeoffs: [
-        { label: '15ms NLI Verifier vs. Multi-Trace Sampling', text: 'Replaces expensive beam-search self-reflection and multi-trace sampling with deterministic NLI conflict checks suited for frozen 4-bit edge SLMs.' },
-        { label: 'Conformal Gate vs. Fixed Thresholding', text: 'Provides distribution-free selective risk bounds rather than brittle hardcoded confidence cutoffs.' }
-      ]
-    }
-  };
+  bindLightDismiss(archDialog);
 
   function openArchModal(archKey) {
     const data = architecturesData[archKey] || architecturesData.schoolify;
-    if (!archModalBackdrop || !archModalBody) return;
+    if (!archDialog || !archModalBody) return;
 
     archModalDomain.textContent = data.domain;
     archModalTitle.textContent = data.title;
     if (archRepoLink) archRepoLink.href = data.repo;
 
-    // Build Body HTML
-    let stepsHtml = data.steps.map((s, idx) => `
-      <div class="flow-step">
-        <span class="step-num">${s.num}</span>
-        <div class="step-content">
-          <strong>${s.title}:</strong> ${s.desc}
-        </div>
-      </div>
-      ${idx < data.steps.length - 1 ? '<div class="flow-arrow-down">&darr;</div>' : ''}
+    const stagesHtml = data.steps.map(s => `
+      <li class="stage-item">
+        <span class="stage-idx">${s.num}</span>
+        <div class="stage-text"><strong>${s.title}:</strong> ${s.desc}</div>
+      </li>
     `).join('');
 
-    let metricsHtml = data.metrics.map(m => `
-      <div class="arch-metric-card">
-        <div class="am-val">${m.val}</div>
-        <div class="am-desc">${m.desc}</div>
+    const metricsHtml = data.metrics.map(m => `
+      <div>
+        <div class="adr-metric-val">${m.val}</div>
+        <div class="adr-metric-desc">${m.desc}</div>
       </div>
     `).join('');
 
-    let tradeoffsHtml = data.tradeoffs.map(t => `
-      <li><strong>${t.label}:</strong> ${t.text}</li>
+    const tradeoffsHtml = data.tradeoffs.map(t => `
+      <p class="adr-decision"><strong>${t.label}:</strong> ${t.text}</p>
     `).join('');
 
     archModalBody.innerHTML = `
-      <div class="arch-diagram-wrap">
-        <div class="diagram-tag">TOPOLOGY &amp; DATA FLOW PIPELINE</div>
-        <div class="arch-diagram-flow">
-          ${stepsHtml}
-        </div>
+      <div>
+        <div class="adr-block-label">Pipeline Stages</div>
+        <ul class="stage-list">${stagesHtml}</ul>
       </div>
-
-      <div class="diagram-tag">ENGINEERING TELEMETRY &amp; SLA BENCHMARKS</div>
-      <div class="arch-metrics-grid">
-        ${metricsHtml}
+      <div>
+        <div class="adr-block-label">Verified Benchmarks</div>
+        <div class="adr-metric-row">${metricsHtml}</div>
       </div>
-
-      <div class="arch-tradeoffs">
-        <h4>Key Architectural Trade-Offs &amp; Design Decisions</h4>
-        <ul>
-          ${tradeoffsHtml}
-        </ul>
+      <div>
+        <div class="adr-block-label">Design Trade-Offs</div>
+        ${tradeoffsHtml}
       </div>
     `;
 
-    archModalBackdrop.classList.add('active');
-  }
-
-  function closeArchModal() {
-    if (archModalBackdrop) archModalBackdrop.classList.remove('active');
+    archDialog.showModal();
   }
 
   document.querySelectorAll('.btn-inspect-arch').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const archKey = btn.getAttribute('data-arch') || 'schoolify';
-      openArchModal(archKey);
+      openArchModal(btn.getAttribute('data-arch') || 'schoolify');
     });
   });
 
-  if (closeArchModalBtn) closeArchModalBtn.addEventListener('click', closeArchModal);
-  if (closeArchModalFooterBtn) closeArchModalFooterBtn.addEventListener('click', closeArchModal);
-  if (archModalBackdrop) {
-    archModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === archModalBackdrop) closeArchModal();
-    });
-  }
+  if (closeArchModalBtn) closeArchModalBtn.addEventListener('click', () => archDialog?.close());
+  if (closeArchModalFooterBtn) closeArchModalFooterBtn.addEventListener('click', () => archDialog?.close());
 
   // ==========================================
-  // 9. BIBTEX CITATION MODAL ENGINE
+  // 8. BIBTEX CITATION DIALOG
   // ==========================================
-  const bibtexModalBackdrop = document.getElementById('bibtexModalBackdrop');
+  const bibtexDialog = document.getElementById('bibtexDialog');
   const closeBibtexBtn = document.getElementById('closeBibtexBtn');
   const closeBibtexActionBtn = document.getElementById('closeBibtexActionBtn');
   const copyBibtexActionBtn = document.getElementById('copyBibtexActionBtn');
   const copyBibtexBtnText = document.getElementById('copyBibtexBtnText');
   const bibtexCodeBlock = document.getElementById('bibtexCodeBlock');
   const bibtexModalHeading = document.getElementById('bibtexModalHeading');
+
+  bindLightDismiss(bibtexDialog);
 
   const bibtexEntries = {
     'reduction-ladder': {
@@ -666,16 +427,6 @@ document.addEventListener('DOMContentLoaded', () => {
   url     = {https://github.com/OmarAbdelhamidAly/diagnosing-resolving-code-slm-mimicry}
 }`
     },
-    'nt-smoco': {
-      title: 'NT-sMoCo: Dense Retrieval & Contrastive Learning for KBQA',
-      bibtex: `@inproceedings{abdelhamid2026ntsmoco,
-  title     = {NT-sMoCo: Normalized-Temperature Scaled Momentum Contrastive Learning for Incomplete Knowledge-Based QA},
-  author    = {Abdelhamid, Omar},
-  booktitle = {Faculty of Computers and Artificial Intelligence, Benha University},
-  year      = {2026},
-  url       = {https://github.com/OmarAbdelhamidAly/nt-smoco-kbqa}
-}`
-    },
     'care-rag': {
       title: 'CARE-RAG: Adaptive Retrieval & Conformal Evidence-Based Abstention for SLMs',
       bibtex: `@article{abdelhamid2026carerag,
@@ -685,6 +436,16 @@ document.addEventListener('DOMContentLoaded', () => {
   year    = {2026},
   url     = {https://github.com/OmarAbdelhamidAly/Adaptive-Retrieval-and-Conformal-Evidence-Based-Abstention-for-Small-Language-Models}
 }`
+    },
+    'nt-smoco': {
+      title: 'NT-sMoCo: Dense Retrieval & Contrastive Learning for KBQA',
+      bibtex: `@inproceedings{abdelhamid2026ntsmoco,
+  title     = {NT-sMoCo: Normalized-Temperature Scaled Momentum Contrastive Learning for Incomplete Knowledge-Based QA},
+  author    = {Abdelhamid, Omar},
+  booktitle = {Faculty of Computers and Artificial Intelligence, Benha University},
+  year      = {2026},
+  url       = {https://github.com/OmarAbdelhamidAly/nt-smoco-kbqa}
+}`
     }
   };
 
@@ -693,99 +454,46 @@ document.addEventListener('DOMContentLoaded', () => {
   function openBibtexModal(key) {
     const entry = bibtexEntries[key] || bibtexEntries['reduction-ladder'];
     activeBibtexKey = key;
-    if (!bibtexModalBackdrop || !bibtexCodeBlock) return;
-
+    if (!bibtexDialog || !bibtexCodeBlock) return;
     if (bibtexModalHeading) bibtexModalHeading.textContent = entry.title;
     bibtexCodeBlock.textContent = entry.bibtex;
     if (copyBibtexBtnText) copyBibtexBtnText.textContent = 'Copy BibTeX Entry';
-
-    bibtexModalBackdrop.classList.add('active');
-  }
-
-  function closeBibtexModal() {
-    if (bibtexModalBackdrop) bibtexModalBackdrop.classList.remove('active');
+    bibtexDialog.showModal();
   }
 
   document.querySelectorAll('.btn-cite-bibtex').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const citeKey = btn.getAttribute('data-cite') || 'reduction-ladder';
-      openBibtexModal(citeKey);
+      openBibtexModal(btn.getAttribute('data-cite') || 'reduction-ladder');
     });
   });
 
-  if (closeBibtexBtn) closeBibtexBtn.addEventListener('click', closeBibtexModal);
-  if (closeBibtexActionBtn) closeBibtexActionBtn.addEventListener('click', closeBibtexModal);
-  if (bibtexModalBackdrop) {
-    bibtexModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === bibtexModalBackdrop) closeBibtexModal();
-    });
-  }
+  if (closeBibtexBtn) closeBibtexBtn.addEventListener('click', () => bibtexDialog?.close());
+  if (closeBibtexActionBtn) closeBibtexActionBtn.addEventListener('click', () => bibtexDialog?.close());
 
   if (copyBibtexActionBtn) {
     copyBibtexActionBtn.addEventListener('click', () => {
       const entry = bibtexEntries[activeBibtexKey] || bibtexEntries['reduction-ladder'];
       navigator.clipboard.writeText(entry.bibtex).then(() => {
-        showToast('BibTeX citation copied to clipboard');
-        if (copyBibtexBtnText) copyBibtexBtnText.textContent = 'Copied!';
+        showToast('BibTeX citation copied');
+        if (copyBibtexBtnText) copyBibtexBtnText.textContent = 'Copied';
         setTimeout(() => {
           if (copyBibtexBtnText) copyBibtexBtnText.textContent = 'Copy BibTeX Entry';
-        }, 2200);
+        }, 1800);
       });
     });
   }
 
   // ==========================================
-  // 10. COMMAND PALETTE (Ctrl+K / Cmd+K)
+  // 9. COMMAND PALETTE DIALOG (Ctrl+K / Cmd+K)
   // ==========================================
-  const paletteBackdrop = document.getElementById('paletteBackdrop');
+  const paletteDialog = document.getElementById('paletteDialog');
   const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
   const paletteInput = document.getElementById('paletteInput');
   const closePaletteKey = document.getElementById('closePaletteKey');
   const paletteItems = Array.from(document.querySelectorAll('.palette-item'));
 
-  function openPalette() {
-    if (!paletteBackdrop) return;
-    paletteBackdrop.classList.add('active');
-    if (paletteInput) {
-      paletteInput.value = '';
-      filterPalette('');
-      setTimeout(() => paletteInput.focus(), 50);
-    }
-  }
-
-  function closePalette() {
-    if (!paletteBackdrop) return;
-    paletteBackdrop.classList.remove('active');
-  }
-
-  if (cmdPaletteBtn) cmdPaletteBtn.addEventListener('click', openPalette);
-  if (closePaletteKey) closePaletteKey.addEventListener('click', closePalette);
-  if (paletteBackdrop) {
-    paletteBackdrop.addEventListener('click', (e) => {
-      if (e.target === paletteBackdrop) closePalette();
-    });
-  }
-
-  // Floating Status Pill Ctrl+K trigger
-  const pillCmdBtn = document.getElementById('pillCmdBtn');
-  if (pillCmdBtn) pillCmdBtn.addEventListener('click', openPalette);
-
-  // Global Keyboard Shortcuts
-  window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (paletteBackdrop && paletteBackdrop.classList.contains('active')) {
-        closePalette();
-      } else {
-        openPalette();
-      }
-    } else if (e.key === 'Escape') {
-      closePalette();
-      closeArchModal();
-      closeBibtexModal();
-    }
-  });
+  bindLightDismiss(paletteDialog);
 
   function filterPalette(query) {
     const q = query.trim().toLowerCase();
@@ -806,13 +514,62 @@ document.addEventListener('DOMContentLoaded', () => {
     if (firstVisible) firstVisible.classList.add('selected');
   }
 
+  function openPalette() {
+    if (!paletteDialog) return;
+    if (!paletteDialog.open) paletteDialog.showModal();
+    if (paletteInput) {
+      paletteInput.value = '';
+      filterPalette('');
+      setTimeout(() => paletteInput.focus(), 20);
+    }
+  }
+
+  function executePaletteAction(item) {
+    const action = item.getAttribute('data-action');
+    paletteDialog?.close();
+
+    if (action === 'nav') {
+      const el = document.querySelector(item.getAttribute('data-target'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else if (action === 'copy') {
+      const val = item.getAttribute('data-val');
+      navigator.clipboard.writeText(val).then(() => showToast('Email copied to clipboard'));
+    } else if (action === 'download') {
+      const url = item.getAttribute('data-url');
+      if (url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Omar_Abdelhamid_AI_Resume.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Downloading Resume PDF');
+      }
+    } else if (action === 'external') {
+      const url = item.getAttribute('data-url');
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  if (cmdPaletteBtn) cmdPaletteBtn.addEventListener('click', openPalette);
+  if (closePaletteKey) closePaletteKey.addEventListener('click', () => paletteDialog?.close());
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (paletteDialog?.open) {
+        paletteDialog.close();
+      } else {
+        openPalette();
+      }
+    }
+  });
+
   if (paletteInput) {
     paletteInput.addEventListener('input', (e) => filterPalette(e.target.value));
-
     paletteInput.addEventListener('keydown', (e) => {
       const visibleItems = paletteItems.filter(i => i.style.display !== 'none');
       if (!visibleItems.length) return;
-
       const currentIndex = visibleItems.findIndex(i => i.classList.contains('selected'));
 
       if (e.key === 'ArrowDown') {
@@ -843,41 +600,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  function executePaletteAction(item) {
-    const action = item.getAttribute('data-action');
-    closePalette();
-
-    if (action === 'nav') {
-      const target = item.getAttribute('data-target');
-      const el = document.querySelector(target);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    } else if (action === 'copy') {
-      const val = item.getAttribute('data-val');
-      navigator.clipboard.writeText(val).then(() => {
-        showToast('Email copied to clipboard');
-      });
-    } else if (action === 'download') {
-      const url = item.getAttribute('data-url');
-      if (url) {
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Omar_Abdelhamid_AI_Resume.pdf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast('Downloading Resume PDF...');
-      }
-    } else if (action === 'external') {
-      const url = item.getAttribute('data-url');
-      if (url) window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  }
-
   // ==========================================
-  // 11. FLOATING STATUS PILL & SCROLLSPY ENGINE
+  // 10. SCROLL PROGRESS & NAVBAR SCROLLSPY
   // ==========================================
-  const floatingStatusPill = document.getElementById('floatingStatusPill');
-  const contactSection = document.getElementById('contact');
   const scrollProgress = document.getElementById('scrollProgress');
   const navLinks = Array.from(document.querySelectorAll('.nav-item[href^="#"]'));
   const observedSections = navLinks
@@ -891,24 +616,10 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollProgress.style.width = `${pct}%`;
     }
 
-    if (floatingStatusPill && contactSection) {
-      const contactRect = contactSection.getBoundingClientRect();
-      if (contactRect.top <= window.innerHeight - 100) {
-        floatingStatusPill.style.opacity = '0';
-        floatingStatusPill.style.pointerEvents = 'none';
-      } else {
-        floatingStatusPill.style.opacity = '1';
-        floatingStatusPill.style.pointerEvents = 'auto';
-      }
-    }
-
     if (observedSections.length) {
-      const offset = 140;
       let currentId = observedSections[0].id;
       observedSections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - offset) {
-          currentId = sec.id;
-        }
+        if (window.scrollY >= sec.offsetTop - 130) currentId = sec.id;
       });
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
@@ -918,5 +629,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
-
 });
